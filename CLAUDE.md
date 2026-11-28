@@ -144,3 +144,9 @@ App (Android e iPhone, **Capacitor 8**, mismo sistema que La Meua Lliga) que ens
 - «Actualizado» no cambiaba si no había publicación nueva (se saltaba sin tocar `fecha`): ahora pone `prev.fecha = Date.now()`.
 - 28/11/2026: AdMob sigue sin verificar la iOS. Única diferencia con Chivato/OpoAlert: la URL de marketing apuntaba a un archivo (`…/GVA-SALUT/privacidad.html`). Versión **1.0.2** (`MARKETING_VERSION`) con URL de marketing `https://mjtbapps.github.io/GVA-SALUT/` (nueva `docs/index.html`). La compilación 116 (1.0.1) falló: Apple no acepta más compilaciones de una versión ya aprobada.
 - 28/11/2026: compilación **117** (1.0.2) subida con Codemagic. Versión 1.0.2 creada en App Store Connect con URL de marketing `https://mjtbapps.github.io/GVA-SALUT/` y notas. Falta asociar la 117 y que el usuario la envíe a revisión.
+
+## Quincena y perfiles (28/11/2026)
+
+- «Tu quincena»: hasta qué número han llamado en el último mes en tu turno (`maxT` por turno en `resumirNomb`, usado por `nombDep`) frente a tu puesto, y balance de la gente de delante por situación (`hist` guarda también `of` = bloqueados). `nombDep` ahora reconoce el turno como letra O/P (antes una bolsa P contaba 0 nombramientos).
+- Perfiles (columna PERFILES de la lista de situación): `contar()` cuenta por perfil (`per`, solo recuentos por nombre de perfil), `resumir()` guarda `perDelante` [{p, n, d}] con tus perfiles; `perBloque()` en la tarjeta. `leer()` separa con comas los perfiles de una celda (<br>, bloques). El registro apunta «Perfiles en este tramo».
+- Pendiente de comprobar en móvil: formato real de la columna de perfiles y que el nº de los nombramientos es el mismo puesto que el de la lista de situación.
