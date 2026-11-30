@@ -152,3 +152,4 @@ App (Android e iPhone, **Capacitor 8**, mismo sistema que La Meua Lliga) que ens
 - Pendiente de comprobar en móvil: formato real de la columna de perfiles y que el nº de los nombramientos es el mismo puesto que el de la lista de situación.
 - 28/11/2026: compilación **118** (1.0.2, Codemagic #18) con quincena y perfiles. Se quitó la 117 de revisión y se envió la 1.0.2 con la 118 (novedades actualizadas). Pendiente de revisión de Apple.
 - 29/11/2026: la 1.0.2 ya se descarga, pero los datos públicos de Apple (iTunes lookup) siguen dando 1.0.1 y la URL antigua; AdMob sigue sin verificar. Reintentar «Buscar actualizaciones» cuando el lookup muestre `sellerUrl` = `…/GVA-SALUT/`.
+- 30/11/2026: Apple ya da 1.0.2 y sellerUrl `…/GVA-SALUT/`, pero AdMob sigue sin verificar. Enviado formulario al soporte de AdMob (incidencia **5-4133000042193**, respuesta en ~2 días hábiles a mjtbapps@gmail.com).
