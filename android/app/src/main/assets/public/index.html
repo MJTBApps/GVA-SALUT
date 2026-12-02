@@ -119,7 +119,7 @@ button.link{border:0;background:none;color:var(--acc-ink);font:600 15px -apple-s
 .tabla{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}.tabla th{color:var(--muted);font-weight:600;text-align:right;padding:6px 4px;font-size:12px}.tabla th:first-child,.tabla td:first-child{text-align:left}
 .tabla td{padding:8px 4px;border-top:1px solid var(--line);text-align:right}.tabla tr.mejor td{color:var(--acc-ink);font-weight:700}
 .barra{height:10px;border-radius:6px;background:var(--soft);overflow:hidden;margin-top:4px}.barra i{display:block;height:100%;background:var(--acc)}
-.quin{padding:10px 0;border-top:1px solid var(--line)}.quin:first-of-type{border-top:0}.quin ul{margin:6px 0 0;padding-left:4px;list-style:none}.quin li{font-size:14px;margin-top:4px}
+.quin{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 0;border-top:1px solid var(--line)}.quin:first-of-type{border-top:0}.qd{font-weight:600;font-size:14px;flex:1 1 100%}.qc{font-size:13px;padding:3px 9px;border-radius:999px;background:var(--line)}.qc.up{color:#15803d}.qc.down{color:#b45309}
 .rng{margin-top:14px}.rng label{display:block;font-size:14px;margin-bottom:4px}.rng input{width:100%;accent-color:var(--acc)}
 .mini{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-top:10px}
 .enl{display:block;padding:12px 0;border-top:1px solid var(--line);color:var(--acc-ink);text-decoration:none;font-weight:600}
@@ -241,8 +241,8 @@ const T = {
     avPubT: '📢 Nueva publicación de las listas', avPubTxt: 'Hoy toca publicación de las listas de Sanidad. Abre Mi Bolsa Salut para ver tu puesto.',
     avPlazT: '📅 Mañana: {0}', avPlazHoyT: '📅 Hoy: {0}', avPlazTxt: 'Recordatorio de Mi Bolsa Salut', borrar: 'Borrar', privAds: 'Privacidad y publicidad', privPol: 'Política de privacidad', cancelar2: 'Cancelar', fallo: 'La GVA no ha devuelto tu fila a tiempo. Puede que no estés inscrito/a en esta bolsa o en este departamento, que tu nombre esté escrito de otra forma, o que la web de la GVA fuera lenta.', reintentar: 'Intentar de nuevo', webGva: 'Búsqueda en la web de la GVA', paso: 'Paso {0} de {1}',
     actividad: 'Actividad de la bolsa', penal: 'Penalizaciones', penalNueva: '⚠️ Apareces en la lista de penalizaciones de la GVA',
-    quinT: '🗓️ Tu quincena', quinSub: 'Publicación del {0}', quinAvanza: 'Has adelantado a {0}', quinIgual: 'Nadie de delante ha dejado de estar disponible', quinRetro: '{0} más disponibles delante', quinEmp: '{0} de delante han empezado a trabajar', quinPuesto: 'Tu puesto: {0} → {1}', quinNomb: '{0} nombramientos en el último mes en tu departamento', quinFalta: 'Cuando haya dos publicaciones aquí verás qué ha cambiado en cada quincena.',
-    quinLlam: 'En el último mes han llamado hasta el nº {0} en tu turno. Tú eres el {1}: te faltan {2}', quinLlamYa: 'En el último mes han llamado hasta el nº {0} en tu turno: ya han pasado tu número ({1})',
+    quinT: 'Desde la lista anterior', quinSub: 'Cambios con la publicación del {0}', quinAvanza: '{0} menos delante', quinIgual: 'Sin cambios delante', quinRetro: '{0} más delante', quinEmp: '{0} de delante han empezado a trabajar', quinPuesto: 'Tu puesto: {0} → {1}', quinNomb: '{0} nombramientos en el último mes en tu departamento', quinFalta: 'Cuando haya dos publicaciones aquí verás qué ha cambiado en cada quincena.',
+    quinLlam: 'Llamadas: te faltan {0} puestos', quinLlamYa: 'Llamadas: ya han llegado a tu número',
     quinLlamNota: 'El número hasta el que han llamado sale de los nombramientos del último mes que publica la GVA (no siempre coincide justo con la quincena).',
     quinMov: 'Balance de la gente de delante: {0}', mov_act: 'trabajando', mov_disp: 'disponibles', mov_of: 'bloqueados', mov_des: 'desactivados', mov_nd: 'no disponibles',
     perT: 'Delante de ti con tu perfil', perDisp: '{0} disponibles', perNota: 'En las plazas que piden un perfil concreto solo compites con quien también lo tiene.', nuevaQuin: 'Ya tienes el resumen de esta quincena',
@@ -317,8 +317,8 @@ const T = {
     avPubT: '📢 Nova publicació de les llistes', avPubTxt: 'Hui toca publicació de les llistes de Sanitat. Obri Mi Bolsa Salut per a vore el teu lloc.',
     avPlazT: '📅 Demà: {0}', avPlazHoyT: '📅 Hui: {0}', avPlazTxt: 'Recordatori de Mi Bolsa Salut', borrar: 'Esborrar', privAds: 'Privacitat i publicitat', privPol: 'Política de privacitat', cancelar2: 'Cancel·lar', fallo: 'La GVA no ha tornat la teua fila a temps. Pot ser que no estigues inscrit/a en esta borsa o en este departament, que el teu nom estiga escrit d\'una altra manera, o que la web de la GVA anara lenta.', reintentar: 'Tornar a intentar', webGva: 'Busca en la web de la GVA', paso: 'Pas {0} de {1}',
     actividad: 'Activitat de la borsa', penal: 'Penalitzacions', penalNueva: '⚠️ Apareixes en la llista de penalitzacions de la GVA',
-    quinT: '🗓️ La teua quinzena', quinSub: 'Publicació del {0}', quinAvanza: 'Has avançat {0}', quinIgual: 'Ningú de davant ha deixat d\'estar disponible', quinRetro: '{0} més disponibles davant', quinEmp: '{0} de davant han començat a treballar', quinPuesto: 'El teu lloc: {0} → {1}', quinNomb: '{0} nomenaments l\'últim mes en el teu departament', quinFalta: 'Quan hi haja dues publicacions ací voràs què ha canviat en cada quinzena.',
-    quinLlam: 'En l\'últim mes han cridat fins al núm. {0} en el teu torn. Tu eres el {1}: et falten {2}', quinLlamYa: 'En l\'últim mes han cridat fins al núm. {0} en el teu torn: ja han passat el teu número ({1})',
+    quinT: 'Des de la llista anterior', quinSub: 'Canvis amb la publicació del {0}', quinAvanza: '{0} menys davant', quinIgual: 'Sense canvis davant', quinRetro: '{0} més davant', quinEmp: '{0} de davant han començat a treballar', quinPuesto: 'El teu lloc: {0} → {1}', quinNomb: '{0} nomenaments l\'últim mes en el teu departament', quinFalta: 'Quan hi haja dues publicacions ací voràs què ha canviat en cada quinzena.',
+    quinLlam: 'Crides: et falten {0} llocs', quinLlamYa: 'Crides: ja han arribat al teu número',
     quinLlamNota: 'El número fins al qual han cridat ix dels nomenaments de l\'últim mes que publica la GVA (no sempre coincideix just amb la quinzena).',
     quinMov: 'Balanç de la gent de davant: {0}', mov_act: 'treballant', mov_disp: 'disponibles', mov_of: 'bloquejats', mov_des: 'desactivats', mov_nd: 'no disponibles',
     perT: 'Davant de tu amb el teu perfil', perDisp: '{0} disponibles', perNota: 'En les places que demanen un perfil concret només competeixes amb qui també el té.', nuevaQuin: 'Ja tens el resum d\'esta quinzena',
@@ -1446,7 +1446,7 @@ function penalCard() {
 // ── Tu quincena: qué ha cambiado entre las dos últimas publicaciones en cada bolsa ──
 function quincenaCard() {
   const filas = [];
-  let fpub = '', llam = false;
+  let fpub = '';
   perfil.bolsas.forEach(b => b.deps.forEach(dep => {
     const d = datos[clave(b, dep)];
     const h = (d && d.hist || []).filter(p => typeof p.disp === 'number');
@@ -1454,19 +1454,13 @@ function quincenaCard() {
     const a = h[h.length - 2], z = h[h.length - 1];
     if (a.alc !== z.alc) return;
     fpub = fpub || fechaTxt(z.pub);
-    const x = a.disp - z.disp, e = z.act - a.act, o = nombDep(b, dep);
-    const li = [x > 0 ? '⬆️ ' + t('quinAvanza', x) : x < 0 ? '⬇️ ' + t('quinRetro', -x) : '➖ ' + t('quinIgual')];
-    if (e > 0) li.push('💼 ' + t('quinEmp', e));
-    const mov = [['act', z.act - a.act], ['disp', z.disp - a.disp], ['of', z.of != null && a.of != null ? z.of - a.of : 0], ['des', z.des - a.des], ['nd', z.nd - a.nd]]
-      .filter(([, v]) => v).map(([k, v]) => t('mov_' + k) + ' ' + (v > 0 ? '+' : '−') + Math.abs(v));
-    if (mov.length > 1) li.push('🔄 ' + t('quinMov', mov.join(' · ')));
-    if (a.puesto && z.puesto && a.puesto !== z.puesto) li.push('🔢 ' + t('quinPuesto', a.puesto, z.puesto));
-    if (o && o.max && z.puesto) { llam = true; li.push('📞 ' + (o.max >= z.puesto ? t('quinLlamYa', o.max, z.puesto) : t('quinLlam', o.max, z.puesto, z.puesto - o.max))); }
-    if (o && o.n) li.push('📈 ' + t('quinNomb', Math.round(o.n)));
-    filas.push(`<div class="quin"><b>${esc(cap(depName(dep)))}${perfil.bolsas.length > 1 ? ' · ' + esc(catCorta(b.cat)) : ''}</b><ul>${li.map(l => '<li>' + l + '</li>').join('')}</ul></div>`);
+    const x = a.disp - z.disp, o = nombDep(b, dep);
+    const chips = [x > 0 ? `<span class="qc up">▲ ${t('quinAvanza', x)}</span>` : x < 0 ? `<span class="qc down">▼ ${t('quinRetro', -x)}</span>` : `<span class="qc">= ${t('quinIgual')}</span>`];
+    if (o && o.max && z.puesto) chips.push(`<span class="qc">${o.max >= z.puesto ? t('quinLlamYa', o.max) : t('quinLlam', z.puesto - o.max)}</span>`);
+    filas.push(`<div class="quin"><span class="qd">${esc(cap(depName(dep)))}${perfil.bolsas.length > 1 ? ' · ' + esc(catCorta(b.cat)) : ''}</span>${chips.join('')}</div>`);
   }));
-  if (!filas.length) return Object.keys(datos).length ? `<div class="card"><h3>${t('quinT')}</h3><div class="note" style="margin:0">${t('quinFalta')}</div></div>` : '';
-  return `<div class="card"><h3>${t('quinT')}</h3>${fpub ? `<div class="note" style="margin:0 0 4px">${t('quinSub', esc(fpub))}</div>` : ''}${filas.join('')}${llam ? `<div class="note">${t('quinLlamNota')}</div>` : ''}</div>`;
+  if (!filas.length) return '';
+  return `<div class="card"><h3>${t('quinT')}</h3>${fpub ? `<div class="note" style="margin:0 0 4px">${t('quinSub', esc(fpub))}</div>` : ''}${filas.join('')}</div>`;
 }
 
 // ── Ranking de departamentos por nombramientos al mes (media de los meses guardados) ──
@@ -1854,8 +1848,8 @@ function pintar() {
     html = `<div class="bar"><span class="when">${t('actualizado')}: ${esc(cuando)}</span><span><button class="sec" id="bAct">↻ ${t('bAct')}</button></span></div>
       ${errores.length ? '<div class="err">' + errores.map(esc).join('<br>') + '</div><br>' : ''}
       ${avisos()}
-      ${quincenaCard()}
       ${perfil.bolsas.map(b => grupo(b) + b.deps.slice().sort((x, y) => orden(b, x) - orden(b, y)).map(d => tarjeta(b, d)).join('')).join('')}
+      ${quincenaCard()}
       ${calendarioCard()}
       ${pub ? '<div class="note" style="padding:0 6px">' + t('pubT') + ': ' + esc(fechaTxt(pub) || pub) + '</div>' : ''}`;
   }
