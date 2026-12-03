@@ -1771,25 +1771,35 @@ const ADS = ES_IOS
 const ADMOB = () => window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform() && Capacitor.Plugins && Capacitor.Plugins.AdMob;
 const conAnuncios = () => ADS.activo && !store.get('premium', false) && !!ADMOB();
 let ultimoInter = 0, adsListos = false;
+// Registro de anuncios (se ve en Ajustes) para saber por qué no salen
+const adMsg = e => (e && (e.message || e.code || e.errorMessage)) || String(e);
+function adLog(m) { const l = store.get('adsLog', []); l.push(new Date().toLocaleTimeString().slice(0, 5) + ' ' + m); store.set('adsLog', l.slice(-12)); }
 async function anunciosIniciar() {
-  if (!conAnuncios()) return;
+  store.set('adsLog', []);
+  if (!conAnuncios()) { adLog('sin anuncios: ' + (store.get('premium', false) ? 'premium' : !ADMOB() ? 'sin complemento' : 'desactivados')); return; }
   const A = ADMOB();
   try {
     let c = await A.requestConsentInfo();
-    if (c.isConsentFormAvailable && c.status === 'REQUIRED') c = await A.showConsentForm();
-    if (c && c.canRequestAds === false) return;
-    if (ES_IOS) { try { await A.requestTrackingAuthorization(); } catch (e) {} }
+    adLog('consentimiento: ' + c.status + (c.isConsentFormAvailable ? ' (formulario)' : ''));
+    if (c.isConsentFormAvailable && c.status === 'REQUIRED') { c = await A.showConsentForm(); adLog('tras formulario: ' + c.status); }
+    if (c && c.canRequestAds === false) { adLog('Google no deja pedir anuncios (consentimiento)'); return; }
+    if (ES_IOS) { try { const r = await A.requestTrackingAuthorization(); adLog('seguimiento: ' + JSON.stringify(r || '')); } catch (e) { adLog('seguimiento: ' + adMsg(e)); } }
     await A.initialize();
+    adLog('AdMob iniciado');
     adsListos = true;
     document.body.classList.add('con-anuncio');
     const alto = (document.getElementById('tabs').offsetHeight || 64);
-    A.showBanner({ adId: ADS.banner, adSize: 'ADAPTIVE_BANNER', position: 'BOTTOM_CENTER', margin: alto }).catch(() => {});
-    try { await A.loadAppOpen({ adId: ADS.inicio }); await A.showAppOpen(); ultimoInter = Date.now(); } catch (e) {}  // siempre uno al abrir
-  } catch (e) {}
+    A.showBanner({ adId: ADS.banner, adSize: 'ADAPTIVE_BANNER', position: 'BOTTOM_CENTER', margin: alto }).then(() => adLog('banner pedido')).catch(e => adLog('banner: ' + adMsg(e)));
+    if (A.addListener) {
+      A.addListener('bannerAdFailedToLoad', e => adLog('banner falló: ' + adMsg(e)));
+      A.addListener('bannerAdLoaded', () => adLog('banner cargado'));
+    }
+    try { await A.loadAppOpen({ adId: ADS.inicio }); await A.showAppOpen(); ultimoInter = Date.now(); adLog('apertura mostrado'); } catch (e) { adLog('apertura: ' + adMsg(e)); }
+  } catch (e) { adLog('error: ' + adMsg(e)); }
 }
 async function anuncioPantalla(id) {
   if (!adsListos || !conAnuncios() || !id || actualizando) return;
-  try { await ADMOB().prepareInterstitial({ adId: id }); await ADMOB().showInterstitial(); ultimoInter = Date.now(); } catch (e) {}
+  try { await ADMOB().prepareInterstitial({ adId: id }); await ADMOB().showInterstitial(); ultimoInter = Date.now(); adLog('intersticial mostrado'); } catch (e) { adLog('intersticial: ' + adMsg(e)); }
 }
 function anuncioCadaTanto() { if (Date.now() - ultimoInter > ADS.cadaMin * 60000) anuncioPantalla(ADS.inter); }
 
@@ -1831,7 +1841,8 @@ function pintar() {
         <a class="ajuste" href="${pedirUrl()}">${t('pedir')}<i>›</i></a>
         <a class="ajuste" href="https://mjtbapps.github.io/GVA-SALUT/privacidad.html" target="_blank" rel="noopener">📄 ${t('privPol')}<i>↗︎</i></a>
         <label class="check" style="margin-top:6px"><input type="checkbox" id="aAv" ${store.get('avisosOn', true) ? 'checked' : ''}> ${t('avTxt')}</label>
-        <label class="check" style="margin-top:6px"><input type="checkbox" id="aVer" ${store.get('ver', false) ? 'checked' : ''}> ${t('verWebC')}</label></div>
+        <label class="check" style="margin-top:6px"><input type="checkbox" id="aVer" ${store.get('ver', false) ? 'checked' : ''}> ${t('verWebC')}</label>
+        ${store.get('adsLog', []).length ? `<details style="margin-top:8px"><summary class="note" style="margin:0">📣 Anuncios: diagnóstico</summary><div class="note" style="white-space:pre-wrap;margin:4px 0 0">${esc(store.get('adsLog', []).join('\n'))}</div></details>` : ''}</div>
       ${premiumCard()}
       ${oficialCard()}
       ${reg.length ? `<details class="card reg"><summary>${t('detalles')}</summary><pre>${reg.map(esc).join('\n')}</pre></details>` : ''}
