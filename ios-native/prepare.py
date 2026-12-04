@@ -34,6 +34,7 @@ if 'NavegadorPlugin' not in lst: lst.append('NavegadorPlugin')
 cfg['packageClassList'] = lst
 json.dump(cfg, open(cc, 'w'), indent=2)
 print('packageClassList:', lst)
+assert any('AdMob' in c for c in lst), 'Falta AdMob en packageClassList: los anuncios no saldrían'
 
 # 4. AppDelegate de Capacitor: importar BolsaNative y nombrar la clase, para que el
 #    enlazador no la descarte y Capacitor la encuentre por su nombre
