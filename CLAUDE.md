@@ -172,3 +172,7 @@ App (Android e iPhone, **Capacitor 8**, mismo sistema que La Meua Lliga) que ens
 - JS: `comprobarVersion()` al abrir (4 s después, como mucho una vez al día, store `verComp`) → hoja `info` con «Actualizar». `pedirValoracion()` al acabar bien una búsqueda: desde la 3.ª (`busqOk`), 3 días tras la instalación (`instalada`) y como mucho cada 120 días (`valorada`). La tienda decide si enseña la hoja.
 - `MARKETING_VERSION=1.0.4` en ios.yml y codemagic.yaml. Sin probar en móvil (no se compila en local).
 - 04/12/2026 (después): se retiraron la 1.0.3 (122) y la 1011 de revisión. Enviadas en su lugar iPhone **1.0.4 (compilación 123, Codemagic #23)** (la versión 1.0.3 de App Store Connect se renombró a 1.0.4) y Android **1012 (1.0.12)** en «Alpha», con aviso de actualización y petición de valoración.
+
+## Rechazo 1.0.4 por la compra en iPad (04/12/2026)
+
+- Apple rechazó la 1.0.4 (123), guía 2.1(a): en un iPad Air (iPadOS 27.2) no pudieron hacer la compra Premium. El producto `mibolsa_premium` está «Aprobada» y el acuerdo de apps de pago está activo. Arreglo en `premiumComprar` (Swift): la hoja de compra se abre con `purchase(confirmIn: windowScene)` (iOS 17+, necesario en iPad) y, si la App Store no devuelve el producto, se reintenta una vez con un mensaje claro. Falta compilar (124), probarlo en TestFlight y reenviar con una respuesta al revisor.

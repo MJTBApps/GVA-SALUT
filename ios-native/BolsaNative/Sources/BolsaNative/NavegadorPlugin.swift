@@ -244,8 +244,16 @@ public class NavegadorPlugin: CAPPlugin, CAPBridgedPlugin, WKNavigationDelegate 
     @objc func premiumComprar(_ call: CAPPluginCall) {
         Task {
             do {
-                guard let p = try await Product.products(for: [Self.premiumId]).first else { call.reject("Producto no encontrado"); return }
-                let r = try await p.purchase()
+                var lista = try await Product.products(for: [Self.premiumId])
+                if lista.isEmpty { try? await Task.sleep(nanoseconds: 1_500_000_000); lista = try await Product.products(for: [Self.premiumId]) }
+                guard let p = lista.first else { call.reject("La App Store no ha respondido. Inténtalo de nuevo en unos segundos."); return }
+                // En iPad (y con varias ventanas) la hoja de compra necesita saber en qué ventana salir
+                let r: Product.PurchaseResult
+                if #available(iOS 17.0, *), let escena = await MainActor.run(body: { self.bridge?.viewController?.view.window?.windowScene }) {
+                    r = try await p.purchase(confirmIn: escena)
+                } else {
+                    r = try await p.purchase()
+                }
                 switch r {
                 case .success(let v):
                     if case .verified(let t) = v { await t.finish(); call.resolve(["premium": true]) }
