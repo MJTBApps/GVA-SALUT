@@ -164,3 +164,4 @@ App (Android e iPhone, **Capacitor 8**, mismo sistema que La Meua Lliga) que ens
 - Estimaciones: `datosEst(h)` exige 3 publicaciones y 30 días (`MIN_PUB`, `MIN_DIAS`); si no, «Necesitamos un mes de datos… hacia el {fecha}» (`faltaMes`). Lo usan `estimacion`, `ritmoMes`, `prediccion`, `comparar` y el simulador. Más de 10 años (`MAX_MESES`) → «Más de 10 años al ritmo actual» (también en `enMeses`).
 - Cloudflare: `verificacion()` inyecta el estilo `#mbCf` (solo se ve `#turnstileTarget` y una cabecera `cfCab`) antes de `NAV.mostrar` y lo quita al acabar; sin `#turnstileTarget` se ve la página entera. Solo presentación.
 - Primera búsqueda: hoja `info` con el aviso de la casilla (store `cfAviso`).
+- 04/12/2026: iPhone **1.0.3 (compilación 122, Codemagic #22)** enviada a revisión de Apple. Android **1011 (1.0.11)** subida a la prueba cerrada «Alpha» y enviada a revisión de Google.
