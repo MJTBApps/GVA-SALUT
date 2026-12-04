@@ -216,7 +216,7 @@ const T = {
     deltaUp: '▲ {0} de delante {1} a trabajar desde la última vez', deltaDown: '▼ {0} de delante {1} de estar activas', sinCambios: 'Sin cambios delante de ti desde la última vez',
     empezado1: 'ha empezado', empezadoN: 'han empezado', dejado1: 'ha dejado', dejadoN: 'han dejado',
     nadie: '🎉 No tienes a nadie disponible delante: eres de las siguientes personas en recibir oferta.',
-    masPub: 'Con más publicaciones podré estimar cuándo te puede tocar.', faltaMes: 'Necesitamos un mes de datos para estimar; lo tendrás hacia el {0}.', mas10: 'Más de 10 años al ritmo actual', cfT: 'Antes de empezar', cfAviso: 'Puede que la web de la Conselleria te pida tocar una casilla para comprobar que eres una persona: solo tienes que tocarla.', cfOk: 'Entendido, buscar', cfCab: 'Un último paso. La web de la Conselleria pide comprobar que eres una persona. Toca la casilla y la app sigue sola. No tienes que escribir nada', masSem: 'Con unas semanas más de datos podré estimar cuándo te puede tocar.',
+    masPub: 'Con más publicaciones podré estimar cuándo te puede tocar.', faltaMes: 'Necesitamos un mes de datos para estimar; lo tendrás hacia el {0}.', mas10: 'Más de 10 años al ritmo actual', cfT: 'Antes de empezar', cfAviso: 'Puede que la web de la Conselleria te pida tocar una casilla para comprobar que eres una persona: solo tienes que tocarla.', cfOk: 'Entendido, buscar', actT: 'Nueva versión disponible', actTxt: 'Hay una versión nueva de Mi Bolsa Salut{0} con mejoras y arreglos. Te recomendamos actualizar.', actBtn: 'Actualizar', actLuego: 'Ahora no', cfCab: 'Un último paso. La web de la Conselleria pide comprobar que eres una persona. Toca la casilla y la app sigue sola. No tienes que escribir nada', masSem: 'Con unas semanas más de datos podré estimar cuándo te puede tocar.',
     noBaja: 'En las últimas {0} semanas no ha bajado la gente disponible delante: todavía no se puede estimar.',
     estim: '⏳ Al ritmo actual (bajan unas {0} personas disponibles al mes), te podría tocar en {1}. Es solo una aproximación.',
     dias: 'unos {0} días', semanas: 'unas {0} semanas', meses: 'unos {0} meses',
@@ -292,7 +292,7 @@ const T = {
     deltaUp: '▲ {0} de davant {1} a treballar des de l\'última vegada', deltaDown: '▼ {0} de davant {1} d\'estar actives', sinCambios: 'Sense canvis davant de tu des de l\'última vegada',
     empezado1: 'ha començat', empezadoN: 'han començat', dejado1: 'ha deixat', dejadoN: 'han deixat',
     nadie: '🎉 No tens ningú disponible davant: eres de les següents persones a rebre oferta.',
-    masPub: 'Amb més publicacions podré estimar quan et pot tocar.', faltaMes: 'Necessitem un mes de dades per a estimar; ho tindràs cap al {0}.', mas10: 'Més de 10 anys al ritme actual', cfT: 'Abans de començar', cfAviso: 'Pot ser que la web de la Conselleria et demane tocar una casella per a comprovar que eres una persona: només has de tocar-la.', cfOk: 'Entesos, buscar', cfCab: 'Un últim pas. La web de la Conselleria demana comprovar que eres una persona. Toca la casella i l\'app continua sola. No has d\'escriure res', masSem: 'Amb unes setmanes més de dades podré estimar quan et pot tocar.',
+    masPub: 'Amb més publicacions podré estimar quan et pot tocar.', faltaMes: 'Necessitem un mes de dades per a estimar; ho tindràs cap al {0}.', mas10: 'Més de 10 anys al ritme actual', cfT: 'Abans de començar', cfAviso: 'Pot ser que la web de la Conselleria et demane tocar una casella per a comprovar que eres una persona: només has de tocar-la.', cfOk: 'Entesos, buscar', actT: 'Nova versió disponible', actTxt: 'Hi ha una versió nova de Mi Bolsa Salut{0} amb millores i arranjaments. Et recomanem actualitzar.', actBtn: 'Actualitzar', actLuego: 'Ara no', cfCab: 'Un últim pas. La web de la Conselleria demana comprovar que eres una persona. Toca la casella i l\'app continua sola. No has d\'escriure res', masSem: 'Amb unes setmanes més de dades podré estimar quan et pot tocar.',
     noBaja: 'En les últimes {0} setmanes no ha baixat la gent disponible davant: encara no es pot estimar.',
     estim: '⏳ Al ritme actual (baixen unes {0} persones disponibles al mes), et podria tocar en {1}. És només una aproximació.',
     dias: 'uns {0} dies', semanas: 'unes {0} setmanes', meses: 'uns {0} mesos',
@@ -975,6 +975,7 @@ async function actualizar(forzar = false) {
   } catch (e) { errores.push(e.message); paso('ERROR: ' + e.message); }
   finally {
     paso('Fin');
+    const bien = !errores.length && !cancelado;
     limiteBusqueda = 0; cancelado = false;
     try { await conTiempo(NAV.cerrar(), 5000, ''); } catch (e) {}
     actualizando = false; ovOff();
@@ -985,6 +986,7 @@ async function actualizar(forzar = false) {
     pestana = 'inicio'; store.set('tab', pestana);
     pintar(); window.scrollTo(0, 0);
     actualizarWidget();
+    if (bien) pedirValoracion();
   }
 }
 
@@ -1955,6 +1957,31 @@ async function premiumComprobar() {
     else if (r.fiable && store.get('premium', false)) store.set('premium', false);  // reembolsada
   } catch (e) {}
 }
+// ── Aviso de actualización (como mucho una vez al día) y petición de valoración ──
+if (!store.get('instalada', 0)) store.set('instalada', Date.now());
+async function comprobarVersion() {
+  if (!NAV || !NAV.actualizacion) return;
+  if (Date.now() - store.get('verComp', 0) < 24 * 3600e3) return;
+  store.set('verComp', Date.now());
+  try {
+    const r = await Promise.race([NAV.actualizacion(), sleep(12000).then(() => null)]);
+    if (!r || !r.hay || actualizando) return;
+    const v = ES_IOS && r.version ? ' (' + r.version + ')' : '';
+    info(t('actT'), `<p style="font-size:16px;line-height:1.45">${esc(t('actTxt', v))}</p><button id="bActOk" style="margin-top:12px">${t('actBtn')}</button><button class="link" id="bActNo" style="display:block;margin:10px auto 0">${t('actLuego')}</button>`);
+    const cerrar = () => { document.getElementById('info').style.display = 'none'; };
+    document.getElementById('bActOk').onclick = () => { cerrar(); NAV.tienda().catch(() => {}); };
+    document.getElementById('bActNo').onclick = cerrar;
+  } catch (e) {}
+}
+// Tras la 3.ª búsqueda que acaba bien y 3 días desde la instalación; como mucho cada 4 meses
+function pedirValoracion() {
+  const n = store.get('busqOk', 0) + 1; store.set('busqOk', n);
+  if (!NAV || !NAV.valorar || n < 3) return;
+  if (Date.now() - store.get('instalada', Date.now()) < 3 * 864e5) return;
+  if (Date.now() - store.get('valorada', 0) < 120 * 864e5) return;
+  store.set('valorada', Date.now());
+  setTimeout(() => { if (!actualizando) NAV.valorar().catch(() => {}); }, 2500);
+}
 async function premiumAccion(restaurar) {
   try {
     const r = restaurar ? await NAV.premiumRestaurar() : await NAV.premiumComprar();
@@ -1981,7 +2008,7 @@ document.getElementById('ovX').onclick = () => { cancelado = true; paso('Cancela
 const alAbrir = () => { if (viejo()) actualizar(); else comprobarPublicacion(); };
 programarAvisos();
 // Primero el consentimiento y el anuncio de apertura; después la búsqueda
-premiumComprobar().then(anunciosIniciar).finally(() => { alAbrir(); extrasAuto(); });
+premiumComprobar().then(anunciosIniciar).finally(() => { alAbrir(); extrasAuto(); setTimeout(comprobarVersion, 4000); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) alAbrir(); });
 </script>
 </body>

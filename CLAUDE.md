@@ -165,3 +165,9 @@ App (Android e iPhone, **Capacitor 8**, mismo sistema que La Meua Lliga) que ens
 - Cloudflare: `verificacion()` inyecta el estilo `#mbCf` (solo se ve `#turnstileTarget` y una cabecera `cfCab`) antes de `NAV.mostrar` y lo quita al acabar; sin `#turnstileTarget` se ve la página entera. Solo presentación.
 - Primera búsqueda: hoja `info` con el aviso de la casilla (store `cfAviso`).
 - 04/12/2026: iPhone **1.0.3 (compilación 122, Codemagic #22)** enviada a revisión de Apple. Android **1011 (1.0.11)** subida a la prueba cerrada «Alpha» y enviada a revisión de Google.
+
+## Actualizaciones y valoración (04/12/2026, para iPhone 1.0.4)
+
+- Complemento Navegador: métodos nuevos `version` ({version, build}), `actualizacion` ({hay, version}; iPhone: lookup de iTunes `bundleId` + `country=es` desde Swift; Android: Play In-App Updates `com.google.android.play:app-update:2.1.0`), `tienda` (abre la ficha: App Store id 6836445682 / `market://details`) y `valorar` (iPhone `SKStoreReviewController`; Android Play In-App Review `com.google.android.play:review:2.0.2`).
+- JS: `comprobarVersion()` al abrir (4 s después, como mucho una vez al día, store `verComp`) → hoja `info` con «Actualizar». `pedirValoracion()` al acabar bien una búsqueda: desde la 3.ª (`busqOk`), 3 días tras la instalación (`instalada`) y como mucho cada 120 días (`valorada`). La tienda decide si enseña la hoja.
+- `MARKETING_VERSION=1.0.4` en ios.yml y codemagic.yaml. Sin probar en móvil (no se compila en local).

@@ -24,7 +24,11 @@ public class NavegadorPlugin: CAPPlugin, CAPBridgedPlugin, WKNavigationDelegate 
         CAPPluginMethod(name: "avisos", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "premiumEstado", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "premiumComprar", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "premiumRestaurar", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "premiumRestaurar", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "version", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "actualizacion", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "tienda", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "valorar", returnType: CAPPluginReturnPromise)
     ]
 
     private var capa: UIView?
@@ -256,6 +260,50 @@ public class NavegadorPlugin: CAPPlugin, CAPBridgedPlugin, WKNavigationDelegate 
             } catch {
                 call.reject("Compra no completada: \(error.localizedDescription)")
             }
+        }
+    }
+
+    // ── Versión, actualizaciones y valoración ──
+    static let appStoreId = "6836445682"
+
+    private func versionInstalada() -> String {
+        return Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
+    }
+
+    @objc func version(_ call: CAPPluginCall) {
+        call.resolve(["version": versionInstalada(), "build": Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? ""])
+    }
+
+    /// Compara la versión instalada con la de la App Store (consulta pública de iTunes).
+    @objc func actualizacion(_ call: CAPPluginCall) {
+        let id = Bundle.main.bundleIdentifier ?? "es.mjtbapps.mibolsa"
+        guard let url = URL(string: "https://itunes.apple.com/lookup?bundleId=\(id)&country=es&t=\(Int(Date().timeIntervalSince1970))") else { call.resolve(["hay": false]); return }
+        var req = URLRequest(url: url); req.cachePolicy = .reloadIgnoringLocalCacheData; req.timeoutInterval = 10
+        URLSession.shared.dataTask(with: req) { data, _, _ in
+            let inst = self.versionInstalada()
+            guard let data = data,
+                  let j = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+                  let r = (j["results"] as? [[String: Any]])?.first,
+                  let v = r["version"] as? String else { call.resolve(["hay": false, "instalada": inst]); return }
+            let hay = inst.compare(v, options: .numeric) == .orderedAscending
+            call.resolve(["hay": hay, "version": v, "instalada": inst])
+        }.resume()
+    }
+
+    @objc func tienda(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            if let u = URL(string: "itms-apps://apps.apple.com/app/id\(Self.appStoreId)") { UIApplication.shared.open(u) }
+            call.resolve()
+        }
+    }
+
+    /// Hoja nativa de valoración (Apple decide si se enseña: como mucho 3 veces al año).
+    @objc func valorar(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            if let escena = UIApplication.shared.connectedScenes.first(where: { $0.activationState == .foregroundActive }) as? UIWindowScene {
+                SKStoreReviewController.requestReview(in: escena)
+            }
+            call.resolve()
         }
     }
 }

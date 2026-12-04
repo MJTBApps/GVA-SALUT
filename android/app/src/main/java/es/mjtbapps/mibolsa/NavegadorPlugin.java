@@ -237,6 +237,61 @@ public class NavegadorPlugin extends Plugin {
         } catch (Exception e) { call.reject("No se pudieron programar los avisos: " + e.getMessage()); }
     }
 
+    // ── Versión, actualizaciones y valoración ──
+    @PluginMethod
+    public void version(PluginCall call) {
+        JSObject o = new JSObject();
+        try {
+            android.content.pm.PackageInfo pi = getContext().getPackageManager().getPackageInfo(getContext().getPackageName(), 0);
+            o.put("version", pi.versionName);
+            o.put("build", String.valueOf(androidx.core.content.pm.PackageInfoCompat.getLongVersionCode(pi)));
+        } catch (Exception e) { o.put("version", ""); }
+        call.resolve(o);
+    }
+
+    /** {hay, version}: Play In-App Updates dice si hay una versión más nueva en Google Play. */
+    @PluginMethod
+    public void actualizacion(PluginCall call) {
+        try {
+            com.google.android.play.core.appupdate.AppUpdateManagerFactory.create(getContext()).getAppUpdateInfo()
+                .addOnSuccessListener(info -> {
+                    JSObject o = new JSObject();
+                    o.put("hay", info.updateAvailability() == com.google.android.play.core.install.model.UpdateAvailability.UPDATE_AVAILABLE);
+                    o.put("version", String.valueOf(info.availableVersionCode()));
+                    call.resolve(o);
+                })
+                .addOnFailureListener(e -> { JSObject o = new JSObject(); o.put("hay", false); o.put("error", e.getMessage()); call.resolve(o); });
+        } catch (Exception e) { JSObject o = new JSObject(); o.put("hay", false); call.resolve(o); }
+    }
+
+    /** Abre la ficha de la app en Google Play. */
+    @PluginMethod
+    public void tienda(PluginCall call) {
+        String p = getContext().getPackageName();
+        try {
+            Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + p));
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getContext().startActivity(i);
+        } catch (Exception e) {
+            Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=" + p));
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getContext().startActivity(i);
+        }
+        call.resolve();
+    }
+
+    /** Hoja nativa de valoración de Google Play (Google decide si se enseña). */
+    @PluginMethod
+    public void valorar(PluginCall call) {
+        try {
+            com.google.android.play.core.review.ReviewManager m = com.google.android.play.core.review.ReviewManagerFactory.create(getContext());
+            m.requestReviewFlow().addOnCompleteListener(t -> {
+                if (!t.isSuccessful()) { call.resolve(); return; }
+                getActivity().runOnUiThread(() -> m.launchReviewFlow(getActivity(), t.getResult()).addOnCompleteListener(x -> call.resolve()));
+            });
+        } catch (Exception e) { call.resolve(); }
+    }
+
     // ── Premium (pago único que quita los anuncios) con Google Play Billing ──
     static final String PREMIUM = "mibolsa_premium";
     private BillingClient pago;
