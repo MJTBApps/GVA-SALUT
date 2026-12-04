@@ -176,3 +176,4 @@ App (Android e iPhone, **Capacitor 8**, mismo sistema que La Meua Lliga) que ens
 ## Rechazo 1.0.4 por la compra en iPad (04/12/2026)
 
 - Apple rechazó la 1.0.4 (123), guía 2.1(a): en un iPad Air (iPadOS 27.2) no pudieron hacer la compra Premium. El producto `mibolsa_premium` está «Aprobada» y el acuerdo de apps de pago está activo. Arreglo en `premiumComprar` (Swift): la hoja de compra se abre con `purchase(confirmIn: windowScene)` (iOS 17+, necesario en iPad) y, si la App Store no devuelve el producto, se reintenta una vez con un mensaje claro. Falta compilar (124), probarlo en TestFlight y reenviar con una respuesta al revisor.
+- 04/12/2026: compilación 124 compilada y la 1.0.4 (124) reenviada a revisión, con la explicación en las notas para el revisor.
