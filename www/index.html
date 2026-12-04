@@ -216,7 +216,7 @@ const T = {
     deltaUp: '▲ {0} de delante {1} a trabajar desde la última vez', deltaDown: '▼ {0} de delante {1} de estar activas', sinCambios: 'Sin cambios delante de ti desde la última vez',
     empezado1: 'ha empezado', empezadoN: 'han empezado', dejado1: 'ha dejado', dejadoN: 'han dejado',
     nadie: '🎉 No tienes a nadie disponible delante: eres de las siguientes personas en recibir oferta.',
-    masPub: 'Con más publicaciones podré estimar cuándo te puede tocar.', masSem: 'Con unas semanas más de datos podré estimar cuándo te puede tocar.',
+    masPub: 'Con más publicaciones podré estimar cuándo te puede tocar.', faltaMes: 'Necesitamos un mes de datos para estimar; lo tendrás hacia el {0}.', mas10: 'Más de 10 años al ritmo actual', cfT: 'Antes de empezar', cfAviso: 'Puede que la web de la Conselleria te pida tocar una casilla para comprobar que eres una persona: solo tienes que tocarla.', cfOk: 'Entendido, buscar', cfCab: 'Un último paso. La web de la Conselleria pide comprobar que eres una persona. Toca la casilla y la app sigue sola. No tienes que escribir nada', masSem: 'Con unas semanas más de datos podré estimar cuándo te puede tocar.',
     noBaja: 'En las últimas {0} semanas no ha bajado la gente disponible delante: todavía no se puede estimar.',
     estim: '⏳ Al ritmo actual (bajan unas {0} personas disponibles al mes), te podría tocar en {1}. Es solo una aproximación.',
     dias: 'unos {0} días', semanas: 'unas {0} semanas', meses: 'unos {0} meses',
@@ -292,7 +292,7 @@ const T = {
     deltaUp: '▲ {0} de davant {1} a treballar des de l\'última vegada', deltaDown: '▼ {0} de davant {1} d\'estar actives', sinCambios: 'Sense canvis davant de tu des de l\'última vegada',
     empezado1: 'ha començat', empezadoN: 'han començat', dejado1: 'ha deixat', dejadoN: 'han deixat',
     nadie: '🎉 No tens ningú disponible davant: eres de les següents persones a rebre oferta.',
-    masPub: 'Amb més publicacions podré estimar quan et pot tocar.', masSem: 'Amb unes setmanes més de dades podré estimar quan et pot tocar.',
+    masPub: 'Amb més publicacions podré estimar quan et pot tocar.', faltaMes: 'Necessitem un mes de dades per a estimar; ho tindràs cap al {0}.', mas10: 'Més de 10 anys al ritme actual', cfT: 'Abans de començar', cfAviso: 'Pot ser que la web de la Conselleria et demane tocar una casella per a comprovar que eres una persona: només has de tocar-la.', cfOk: 'Entesos, buscar', cfCab: 'Un últim pas. La web de la Conselleria demana comprovar que eres una persona. Toca la casella i l\'app continua sola. No has d\'escriure res', masSem: 'Amb unes setmanes més de dades podré estimar quan et pot tocar.',
     noBaja: 'En les últimes {0} setmanes no ha baixat la gent disponible davant: encara no es pot estimar.',
     estim: '⏳ Al ritme actual (baixen unes {0} persones disponibles al mes), et podria tocar en {1}. És només una aproximació.',
     dias: 'uns {0} dies', semanas: 'unes {0} setmanes', meses: 'uns {0} mesos',
@@ -552,7 +552,15 @@ async function verificacion(etiqueta) {
   paso('Cloudflare pide verificación: se enseña la casilla');
   let cerrado = false;
   const h = await NAV.addListener('cerrado', () => { cerrado = true; });
-  await ev('(function(){var t=document.getElementById("turnstileTarget");if(t)t.scrollIntoView({block:"center"});return true})()');
+  // Solo presentación: se oculta lo demás de la página y se pone una cabecera; la casilla la toca la persona
+  const cab = JSON.stringify(t('cfCab'));
+  await ev('(function(){var t=document.getElementById("turnstileTarget");if(!t)return false;'
+    + 'var c="body>*{visibility:hidden!important}#turnstileTarget,#turnstileTarget *{visibility:visible!important}'
+    + '#turnstileTarget{position:fixed!important;left:50%!important;top:55%!important;transform:translate(-50%,-50%)!important;z-index:2147483646!important;background:#fff;padding:8px;border-radius:10px}'
+    + 'html::before{content:var(--mbcab);visibility:visible;position:fixed;left:0;right:0;top:0;z-index:2147483647;padding:28px 22px;background:#0f6e5a;color:#fff;font:600 18px/1.4 -apple-system,system-ui,sans-serif;white-space:pre-wrap}'
+    + 'html{background:#f4f6f8!important}";'
+    + 'var s=document.createElement("style");s.id="mbCf";s.textContent=c;document.head.appendChild(s);'
+    + 'document.documentElement.style.setProperty("--mbcab",JSON.stringify(' + cab + '));return true})()');
   if (!verVisible) await NAV.mostrar({ titulo: t('toca') });
   ovOff();
   if (limiteDep) limiteDep += 120000;
@@ -560,6 +568,7 @@ async function verificacion(etiqueta) {
   let ok = false;
   while (Date.now() < fin && !cerrado && !cancelado) { if (await ev('window.__mb.verificado()')) { ok = true; break; } await sleep(400); }
   if (!verVisible) await NAV.ocultar();
+  await ev('(function(){var s=document.getElementById("mbCf");if(s)s.remove();document.documentElement.style.removeProperty("--mbcab");return true})()');
   h.remove();
   ov(t('act'), etiqueta);
   paso(ok ? 'Verificación superada tocando la casilla' : (cerrado ? 'Verificación cerrada sin completar' : 'Verificación: tiempo agotado'));
@@ -910,6 +919,12 @@ let actualizando = false;
 async function actualizar(forzar = false) {
   if (forzar && forzar.type) forzar = false; // llamado desde un botón
   if (actualizando || !perfil) return;
+  if (!store.get('cfAviso', false)) {
+    store.set('cfAviso', true);
+    info(t('cfT'), `<p style="font-size:16px;line-height:1.45">${t('cfAviso')}</p><button id="bCfOk" style="margin-top:12px">${t('cfOk')}</button>`);
+    document.getElementById('bCfOk').onclick = () => { document.getElementById('info').style.display = 'none'; actualizar(forzar); };
+    return;
+  }
   if (!NAV) { demo(); return; }
   actualizando = true; cancelado = false; limiteBusqueda = Date.now() + 240000;
   registro = []; t0 = Date.now();
@@ -1261,16 +1276,30 @@ function grafica(h) {
 }
 
 // Aproximación: cuánto bajan los disponibles de delante al mes y cuánto falta
+// Para estimar hacen falta al menos 3 publicaciones y 30 días de datos
+const MIN_PUB = 3, MIN_DIAS = 30, MAX_MESES = 120;
+function datosEst(h) {
+  const pts = (h || []).filter(p => typeof p.disp === 'number');
+  const a = pts[0], z = pts[pts.length - 1];
+  const dias = pts.length > 1 ? (z.fp - a.fp) / 86400000 : 0;
+  if (pts.length >= MIN_PUB && dias >= MIN_DIAS) return { ok: true, pts, a, z, dias };
+  const ini = a ? Math.min(a.fp, a.f || a.fp) : Date.now();
+  let cuando = Math.max(ini + MIN_DIAS * 86400000, Date.now() + Math.max(0, MIN_PUB - pts.length) * 15 * 86400000);
+  return { ok: false, cuando };
+}
+const fechaCorta = ms => new Date(ms).toLocaleDateString(lang === 'va' ? 'ca-ES' : 'es-ES', { day: 'numeric', month: 'long' });
+const faltaMes = h => t('faltaMes', fechaCorta(datosEst(h).cuando));
+const histDe = (b, dep) => (datos[clave(b, dep)] || {}).hist;
 function estimacion(h, dl) {
   if (!dl) return '';
   if (dl.disponibles === 0) return '<div class="est">' + t('nadie') + '</div>';
-  const pts = (h || []).filter(p => typeof p.disp === 'number');
-  if (pts.length < 2) return '<div class="note">' + t('masPub') + '</div>';
-  const a = pts[0], b = pts[pts.length - 1], dias = (b.fp - a.fp) / 86400000;
-  if (dias < 7) return '<div class="note">' + t('masSem') + '</div>';
+  const de = datosEst(h);
+  if (!de.ok) return '<div class="note">' + faltaMes(h) + '</div>';
+  const a = de.a, b = de.z, dias = de.dias;
   const baja = a.disp - b.disp;
   if (baja <= 0) return '<div class="note">' + t('noBaja', Math.round(dias / 7)) + '</div>';
   const porMes = baja / dias * 30, falta = dl.disponibles / (baja / dias);
+  if (falta / 30 > MAX_MESES) return '<div class="est">' + t('mas10') + '</div>';
   const cuanto = falta < 14 ? t('dias', Math.max(1, Math.round(falta))) : falta < 60 ? t('semanas', Math.round(falta / 7)) : t('meses', Math.round(falta / 30));
   return '<div class="est">' + t('estim', porMes < 1 ? porMes.toFixed(1) : Math.round(porMes), cuanto) + '</div>';
 }
@@ -1364,24 +1393,24 @@ function nombDep(b, dep) {
   const max = o.maxT ? (o.maxT[b.turno] || 0) : (tk.length ? 0 : o.max);
   return { mes: a.mes, n: o.n * f, largos: o.largos * f, cortos: o.cortos * f, max };
 }
-const enMeses = m => !isFinite(m) ? t('predNo') : m < 1 ? t('menos1') : Math.round(m) === 1 ? t('meses1', 1) : t('mesesN', Math.round(m));
+const enMeses = m => isFinite(m) && m > MAX_MESES ? t('mas10') : !isFinite(m) ? t('predNo') : m < 1 ? t('menos1') : Math.round(m) === 1 ? t('meses1', 1) : t('mesesN', Math.round(m));
 function prediccion(b, dep, dl) {
   if (!dl) return '';
   const o = nombDep(b, dep);
   if (!o || !o.n) return '';
+  if (!datosEst(histDe(b, dep)).ok) return `<div class="note" style="margin-top:14px;font-weight:600">${t('predT')}</div><div class="note">${faltaMes(histDe(b, dep))}</div>`;
   return `<div class="note" style="margin-top:14px;font-weight:600">${t('predT')}</div>
     <div class="pred"><div>${t('largos').split(' (')[0]}<b>${enMeses(dl.disponibles / o.largos)}</b></div><div>${t('cortos').split(' (')[0]}<b>${enMeses(dl.disponibles / o.cortos)}</b></div></div>
     <div class="note">${t('predNota', esc(cap(o.mes)), dl.disponibles)}${o.max ? ' · ' + t('hastaPuesto', o.max) : ''}</div>`;
 }
 function ritmoMes(h) {
-  const pts = (h || []).filter(p => typeof p.disp === 'number');
-  if (pts.length < 2) return null;
-  const a = pts[0], z = pts[pts.length - 1], dias = (z.fp - a.fp) / 86400000;
-  return dias >= 7 ? Math.max(0, (a.disp - z.disp) / dias * 30) : null;
+  const de = datosEst(h);
+  return de.ok ? Math.max(0, (de.a.disp - de.z.disp) / de.dias * 30) : null;
 }
 function comparar(b) {
   const filas = b.deps.map(d => { const x = datos[clave(b, d)]; return x && x.encontrado && x.delante ? { d, disp: x.delante.disponibles, r: ritmoMes(x.hist), n: (nombDep(b, d) || {}).n } : null; }).filter(Boolean);
   if (filas.length < 2) return '';
+  if (filas.some(f => !datosEst(histDe(b, f.d)).ok)) return `<div class="card"><h3>${t('compT')}</h3><div class="note" style="margin:0">${faltaMes(histDe(b, filas[0].d))}</div></div>`;
   filas.forEach(f => { const v = Math.max(f.r || 0, f.n || 0); f.m = v ? f.disp / v : (f.disp === 0 ? 0 : Infinity); });
   const mejor = filas.slice().sort((x, y) => x.m - y.m || x.disp - y.disp)[0];
   const n1 = v => v == null ? '–' : (v < 10 ? v.toFixed(1).replace('.0', '') : Math.round(v));
@@ -1499,14 +1528,15 @@ function enlazarSimulador() {
   const base = () => {
     const [bi, dep] = S.value.split('|'), b = perfil.bolsas[+bi], d = datos[clave(b, dep)];
     const o = nombDep(b, dep), r = ritmoMes(d.hist);
-    return { disp: d.delante.disponibles, ritmo: Math.max(1, Math.round(Math.max(r || 0, (o && o.n) || 0) || 5)) };
+    return { ok: datosEst(d.hist).ok, h: d.hist, disp: d.delante.disponibles, ritmo: Math.max(1, Math.round(Math.max(r || 0, (o && o.n) || 0) || 5)) };
   };
   const calc = () => {
     const x = base();
     const disp = Math.max(0, x.disp - (+sub.value || 0)), m = disp / Math.max(1, +rit.value);
     document.getElementById('sSuboV').textContent = sub.value;
     document.getElementById('sRitmoV').textContent = rit.value;
-    document.getElementById('sRes').textContent = disp === 0 ? t('nadie') : t('simRes', disp, enMeses(m));
+    sub.disabled = rit.disabled = !x.ok;
+    document.getElementById('sRes').textContent = !x.ok ? faltaMes(x.h) : disp === 0 ? t('nadie') : t('simRes', disp, enMeses(m));
   };
   const reset = () => { const x = base(); sub.max = Math.max(1, x.disp); sub.value = 0; rit.max = Math.max(20, x.ritmo * 3); rit.value = x.ritmo; calc(); };
   S.onchange = reset; sub.oninput = calc; rit.oninput = calc;
@@ -1833,7 +1863,6 @@ function pintar() {
     html = misDatosCard() + `<div class="card"><button class="ajuste" id="aBar" style="border:0">${t('bBaremo')}<i>›</i></button></div>`
       + puntosCard() + plazosCard();
   } else if (pestana === 'ajustes') {
-    const reg = store.get('registro', []), regB = store.get('registroBolsa', []);
     html = `<div class="card"><h2>${t('ajustesT')}</h2>
         <div class="ajuste" style="cursor:default">🌐 ${t('idioma')}<div class="seg" id="aLang" style="width:150px"><button data-v="es" class="${lang === 'es' ? 'on' : ''}">CAS</button><button data-v="va" class="${lang === 'va' ? 'on' : ''}">VAL</button></div></div>
         <div class="ajuste" style="cursor:default">${t('apar')}<div class="seg" id="aTema" style="width:190px">${['auto', 'light', 'dark'].map((v, i) => `<button data-v="${v}" class="${store.get('tema', 'auto') === v ? 'on' : ''}">${t(['aAuto', 'aClaro', 'aOscuro'][i])}</button>`).join('')}</div></div>
@@ -1842,11 +1871,10 @@ function pintar() {
         <a class="ajuste" href="https://mjtbapps.github.io/GVA-SALUT/privacidad.html" target="_blank" rel="noopener">📄 ${t('privPol')}<i>↗︎</i></a>
         <label class="check" style="margin-top:6px"><input type="checkbox" id="aAv" ${store.get('avisosOn', true) ? 'checked' : ''}> ${t('avTxt')}</label>
         <label class="check" style="margin-top:6px"><input type="checkbox" id="aVer" ${store.get('ver', false) ? 'checked' : ''}> ${t('verWebC')}</label>
-        ${store.get('adsLog', []).length ? `<details style="margin-top:8px"><summary class="note" style="margin:0">📣 Anuncios: diagnóstico</summary><div class="note" style="white-space:pre-wrap;margin:4px 0 0">${esc(store.get('adsLog', []).join('\n'))}</div></details>` : ''}</div>
+        </div>
       ${premiumCard()}
       ${oficialCard()}
-      ${reg.length ? `<details class="card reg"><summary>${t('detalles')}</summary><pre>${reg.map(esc).join('\n')}</pre></details>` : ''}
-      ${regB.length ? `<details class="card reg"><summary>${t('detallesB')}</summary><pre>${regB.map(esc).join('\n')}</pre></details>` : ''}`;
+      `;
   } else {
     pestana = 'inicio';
     const fechas = [];

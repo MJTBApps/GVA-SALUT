@@ -157,3 +157,10 @@ App (Android e iPhone, **Capacitor 8**, mismo sistema que La Meua Lliga) que ens
 ## Anuncios iPhone sin complemento (04/12/2026)
 
 - AdMob aprobó la app iOS («Lista»), pero en iPhone no salía ningún anuncio: el diagnóstico (Ajustes → «📣 Anuncios: diagnóstico», `adLog`) decía «sin complemento». Causa: la copia de `node_modules/@capacitor-community/admob` que está en git es solo Android, `npm install` no la reinstala y `cap sync ios` no la mete en el proyecto (ninguna versión de iPhone ha llevado AdMob). Arreglo: `rm -rf` de esa carpeta antes de `npm install` en codemagic.yaml e ios.yml; `prepare.py` falla si AdMob no está en `packageClassList`.
+
+## Versión definitiva de la 1.0.3 (04/12/2026)
+
+- Ajustes ya no enseña «Anuncios: diagnóstico» ni los «Detalles de la última búsqueda/actualización» (se siguen guardando `adsLog`, `registro`, `registroBolsa`).
+- Estimaciones: `datosEst(h)` exige 3 publicaciones y 30 días (`MIN_PUB`, `MIN_DIAS`); si no, «Necesitamos un mes de datos… hacia el {fecha}» (`faltaMes`). Lo usan `estimacion`, `ritmoMes`, `prediccion`, `comparar` y el simulador. Más de 10 años (`MAX_MESES`) → «Más de 10 años al ritmo actual» (también en `enMeses`).
+- Cloudflare: `verificacion()` inyecta el estilo `#mbCf` (solo se ve `#turnstileTarget` y una cabecera `cfCab`) antes de `NAV.mostrar` y lo quita al acabar; sin `#turnstileTarget` se ve la página entera. Solo presentación.
+- Primera búsqueda: hoja `info` con el aviso de la casilla (store `cfAviso`).
