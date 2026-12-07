@@ -64,7 +64,7 @@ workflows:
         script: |
           set -o pipefail
           cd ios/App
-          NUM=$((100 + ${BUILD_NUMBER:-0}))
+          NUM=$((101 + ${BUILD_NUMBER:-0}))  # +101: la 125 se subió desde GitHub
           xcodebuild -resolvePackageDependencies -project App.xcodeproj -scheme App | tail -n 20
           xcodebuild -project App.xcodeproj -scheme App -configuration Release \
             -destination 'generic/platform=iOS' -archivePath build/App.xcarchive \
