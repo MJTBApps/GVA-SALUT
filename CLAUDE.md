@@ -184,3 +184,5 @@ App (Android e iPhone, **Capacitor 8**, mismo sistema que La Meua Lliga) que ens
 - Primera búsqueda: otra vez primero la consulta con tu nombre (un resultado = puesto y situación) y se enseña enseguida (`temprano` → `datos[k].contando`); después la lista completa salta a tu tramo y cuenta los anteriores con una barra fina arriba (`enFondo`, `#fondo`, con Cancelar). Si no apareces por nombre, se busca tramo a tramo como antes. Con puesto sabido, `alTenerte` también enseña el resultado antes de contar los tramos anteriores. Cuesta una verificación de Cloudflare más (normalmente sola) a cambio de ver el resultado mucho antes.
 - Precarga (`precargar()` al abrir `pantallaPerfil`): la portada y el formulario de la GVA se cargan ocultos mientras la persona escribe; `actualizar`/`consultarDep` los reutilizan si tienen menos de 4 min. No toca Turnstile.
 - Sin probar en móvil. Android: juntar con la próxima versión.
+
+- 07/12/2026: Apple ya aprobó la 1.0.4 (124). La compilación de iPhone en GitHub vuelve a funcionar (firma y subida); `ios.yml` tiene la entrada `build` (número de compilación). Siguiente versión: **1.0.5** (`MARKETING_VERSION`).
