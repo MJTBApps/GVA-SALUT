@@ -177,3 +177,10 @@ App (Android e iPhone, **Capacitor 8**, mismo sistema que La Meua Lliga) que ens
 
 - Apple rechazó la 1.0.4 (123), guía 2.1(a): en un iPad Air (iPadOS 27.2) no pudieron hacer la compra Premium. El producto `mibolsa_premium` está «Aprobada» y el acuerdo de apps de pago está activo. Arreglo en `premiumComprar` (Swift): la hoja de compra se abre con `purchase(confirmIn: windowScene)` (iOS 17+, necesario en iPad) y, si la App Store no devuelve el producto, se reintenta una vez con un mensaje claro. Falta compilar (124), probarlo en TestFlight y reenviar con una respuesta al revisor.
 - 04/12/2026: compilación 124 compilada y la 1.0.4 (124) reenviada a revisión, con la explicación en las notas para el revisor.
+
+## Mi zona y búsqueda más rápida (07/12/2026)
+
+- Mi zona, en este orden: tus datos de búsqueda, «Gestiones de la bolsa» (`gestionesCard`: activación/desactivación y disponible para vacantes en san.gva.es), «Mi nómina» (`nominaCard`, nomina.san.gva.es), Mis puntos, Plazos, Baremo. Enlaces externos: la app no lee ni guarda nada.
+- Primera búsqueda: otra vez primero la consulta con tu nombre (un resultado = puesto y situación) y se enseña enseguida (`temprano` → `datos[k].contando`); después la lista completa salta a tu tramo y cuenta los anteriores con una barra fina arriba (`enFondo`, `#fondo`, con Cancelar). Si no apareces por nombre, se busca tramo a tramo como antes. Con puesto sabido, `alTenerte` también enseña el resultado antes de contar los tramos anteriores. Cuesta una verificación de Cloudflare más (normalmente sola) a cambio de ver el resultado mucho antes.
+- Precarga (`precargar()` al abrir `pantallaPerfil`): la portada y el formulario de la GVA se cargan ocultos mientras la persona escribe; `actualizar`/`consultarDep` los reutilizan si tienen menos de 4 min. No toca Turnstile.
+- Sin probar en móvil. Android: juntar con la próxima versión.

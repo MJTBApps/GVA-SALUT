@@ -161,6 +161,8 @@ a{color:var(--acc-ink)}
 #anuncio{display:none;position:fixed;left:0;right:0;height:56px;z-index:9}
 body.con-anuncio main{padding-bottom:calc(env(safe-area-inset-bottom) + 170px)}
 /* Pantalla de búsqueda */
+#fondo{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 8px);z-index:19;display:none;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:10px 12px;box-shadow:var(--shadow);font-size:13px}
+#fondo .prog{margin-top:6px}#fondo button{width:auto;padding:8px 10px;font-size:13px;margin:0}#fdS{color:var(--muted)}
 #overlay{position:fixed;inset:0;background:rgba(2,6,23,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:20;padding:24px}
 #overlay .box{background:var(--card);border-radius:26px;padding:26px 22px;max-width:360px;width:100%;text-align:center;box-shadow:var(--shadow)}
 #overlay b{font-size:18px}
@@ -179,6 +181,7 @@ body.con-anuncio main{padding-bottom:calc(env(safe-area-inset-bottom) + 170px)}
   <input id="hojaQ" type="search" autocomplete="off"><div class="lista" id="hojaL"></div></div></div>
 <div id="info"><div class="h"><div class="tira"></div><div class="hc"><h3 id="infoT"></h3><button class="sec" id="infoX">✕</button></div><div class="lista" id="infoL"></div></div></div>
 <div id="anuncio"></div>
+<div id="fondo"><div style="flex:1;min-width:0"><b id="fdT"></b> <span id="fdS"></span><div class="prog"><i id="fdP"></i></div></div><button class="sec" id="fdX"></button></div>
 <div id="overlay"><div class="box"><div class="lupa"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div>
   <b id="ovT"></b><div class="ovs" id="ovS"></div><div class="prog"><i id="ovP"></i></div><button class="sec" id="ovX" style="margin-top:16px">✕ <span id="ovXt"></span></button></div></div>
 
@@ -249,7 +252,7 @@ const T = {
     durT: '⏱️ Duración de los contratos', dur1: 'menos de 1 semana', dur2: '1 semana – 1 mes', dur3: '1 – 6 meses', dur4: 'más de 6 meses', dur5: 'sin fecha de fin', tiposT: '📋 Tipos de nombramiento', vacT: '🏷️ Vacantes (interinidades)', llamT: '👥 A quién han llamado', colO: 'Ordinario', colP: 'Promoción int.', ftLlam: 'llamados', porTurno: '👥 Por turno', perMes: 'Último mes', perTres: 'Últimos {0} meses', ftVac: 'vacantes', ftVac1: 'vacante', ftMax: 'Vacante más alta: n.º {0}', filN: 'Nombramientos', filV: 'Vacantes', actRes: 'Se hicieron <b>{0} nombramientos</b>: <b>{1} vacantes</b> (interinidades) y <b>{2} contratos cortos</b> (sustituciones, guardias…).', actRes0: 'Se hicieron <b>{0} nombramientos</b>.', todosDeps: 'todos los departamentos', tusDeps: '📍 En tus departamentos', depN: '{0} nombramientos', depNada: 'Este mes no hubo nombramientos.', vacMax2: 'n.º <b>{0}</b> ({1})', vacMaxT: 'Posición más alta que recibió vacante: ', vacNoDep: 'Este mes no hubo vacantes.', masDet: 'Más detalles: duración, tipos y jornada',  vacO: 'Turno ordinario', vacP: 'Promoción interna', vacMax: 'Posición más alta con vacante: {0}', vacNo: 'Ninguna vacante este mes', jorT: '🕘 Jornada', turnosT: 'Turno',
     rankT2: '🏆 Ranking de departamentos', rankSub: 'Nombramientos al mes de {0} (media de {1})', rankTu: '{0} es el nº {1} de {2}', mesesN2: '{0} meses', mes1: '1 mes',
     simT: '🎛️ Simulador', simSub: '¿Qué pasaría si…?', simDep: 'Departamento', simSubo: 'Subo puestos (más puntos)', simRitmo: 'Nombramientos al mes', simRes: 'Con {0} disponibles delante: {1}', simNota: 'Orientativo: supone que el ritmo de llamadas se mantiene igual.', simFalta: 'El simulador aparece cuando te encontramos en alguna bolsa.',
-    ptsT: '🎯 Mis puntos', ptsNota: 'La consulta pública no enseña puntos. Apunta los de tu edición (los ves en la web de la Conselleria con Cl@ve) y los comparamos.', ptsAnt: 'Edición anterior', ptsAct: 'Edición actual (provisional o definitiva)', ptsDif: 'Diferencia: {0}', ptsCalc: 'Tu calculadora de baremo da {0}', ptsWeb: 'Consultar mis puntos (Conselleria, Cl@ve)',
+    ptsT: '🎯 Mis puntos', ptsNota: 'La consulta pública no enseña puntos. Apunta los de tu edición (los ves en la web de la Conselleria con Cl@ve) y los comparamos.', ptsAnt: 'Edición anterior', ptsAct: 'Edición actual (provisional o definitiva)', ptsDif: 'Diferencia: {0}', ptsCalc: 'Tu calculadora de baremo da {0}', ptsWeb: 'Consultar mis puntos (Conselleria, Cl@ve)', gesT: '🗂️ Gestiones de la bolsa', contando: 'Contando a los de delante…', contandoTxt: 'Ya te hemos encontrado. Estamos contando a la gente que tienes delante; las cifras se completan en unos segundos.', puestos: 'puestos', gesAct: 'Activarme o desactivarme', gesActS: 'Surte efecto al día siguiente o en la fecha que elijas', gesVac: 'Disponible para vacantes', gesVacS: 'Si estás bloqueado, reservado o activo sin vacante', gesNota: 'Se abren en la web de la Conselleria (certificado digital, DNIe o Cl@ve). Mi Bolsa no ve ni guarda nada de lo que hagas allí.', nomT: 'Mi nómina', nomS: 'Recibos y certificado de retenciones · certificado, Cl@ve o usuario GDI',
     nlT: 'No localizable', nlNo: 'No estás como «no localizable» ({0}).', nlSi: 'Apareces como NO LOCALIZABLE ({0}). Revisa tu teléfono y correo en la Conselleria:', estadoT: '🛡️ Penalizaciones y localización',
     pedir: '✉️ ¿No está tu categoría o departamento? Pídelo', pedirAsunto: 'Mi Bolsa Salut: pedir categoría o departamento',
     actT: '📈 Actividad de la bolsa', actMes: 'Nombramientos en {0}', actDep: '{0} en {1}', largos: 'largos (vacantes, interinidades)', cortos: 'cortos (sustituciones, eventuales…)', otros: 'otros',
@@ -325,7 +328,7 @@ const T = {
     durT: '⏱️ Durada dels contractes', dur1: 'menys d\'1 setmana', dur2: '1 setmana – 1 mes', dur3: '1 – 6 mesos', dur4: 'més de 6 mesos', dur5: 'sense data de fi', tiposT: '📋 Tipus de nomenament', vacT: '🏷️ Vacants (interinitats)', llamT: '👥 A qui han cridat', colO: 'Ordinari', colP: 'Promoció int.', ftLlam: 'cridats', porTurno: '👥 Per torn', perMes: 'Últim mes', perTres: 'Últims {0} mesos', ftVac: 'vacants', ftVac1: 'vacant', ftMax: 'Vacant més alta: n.º {0}', filN: 'Nomenaments', filV: 'Vacants', actRes: 'Es van fer <b>{0} nomenaments</b>: <b>{1} vacants</b> (interinitats) i <b>{2} contractes curts</b> (substitucions, guàrdies…).', actRes0: 'Es van fer <b>{0} nomenaments</b>.', todosDeps: 'tots els departaments', tusDeps: '📍 En els teus departaments', depN: '{0} nomenaments', depNada: 'Este mes no hi ha hagut nomenaments.', vacMax2: 'n.º <b>{0}</b> ({1})', vacMaxT: 'Posició més alta que va rebre vacant: ', vacNoDep: 'Este mes no hi ha hagut vacants.', masDet: 'Més detalls: durada, tipus i jornada',  vacO: 'Torn ordinari', vacP: 'Promoció interna', vacMax: 'Posició més alta amb vacant: {0}', vacNo: 'Cap vacant este mes', jorT: '🕘 Jornada', turnosT: 'Torn',
     rankT2: '🏆 Rànquing de departaments', rankSub: 'Nomenaments al mes de {0} (mitjana de {1})', rankTu: '{0} és el núm. {1} de {2}', mesesN2: '{0} mesos', mes1: '1 mes',
     simT: '🎛️ Simulador', simSub: 'Què passaria si…?', simDep: 'Departament', simSubo: 'Pugie llocs (més punts)', simRitmo: 'Nomenaments al mes', simRes: 'Amb {0} disponibles davant: {1}', simNota: 'Orientatiu: suposa que el ritme de crides es manté igual.', simFalta: 'El simulador apareix quan et trobem en alguna borsa.',
-    ptsT: '🎯 Els meus punts', ptsNota: 'La consulta pública no mostra punts. Apunta els de la teua edició (els veus en la web de la Conselleria amb Cl@ve) i els comparem.', ptsAnt: 'Edició anterior', ptsAct: 'Edició actual (provisional o definitiva)', ptsDif: 'Diferència: {0}', ptsCalc: 'La teua calculadora de barem dona {0}', ptsWeb: 'Consultar els meus punts (Conselleria, Cl@ve)',
+    ptsT: '🎯 Els meus punts', ptsNota: 'La consulta pública no mostra punts. Apunta els de la teua edició (els veus en la web de la Conselleria amb Cl@ve) i els comparem.', ptsAnt: 'Edició anterior', ptsAct: 'Edició actual (provisional o definitiva)', ptsDif: 'Diferència: {0}', ptsCalc: 'La teua calculadora de barem dona {0}', ptsWeb: 'Consultar els meus punts (Conselleria, Cl@ve)', gesT: '🗂️ Gestions de la borsa', contando: 'Comptant els de davant…', contandoTxt: 'Ja t\'hem trobat. Estem comptant la gent que tens davant; les xifres es completen en uns segons.', puestos: 'llocs', gesAct: 'Activar-me o desactivar-me', gesActS: 'Té efecte l\'endemà o en la data que tries', gesVac: 'Disponible per a vacants', gesVacS: 'Si estàs bloquejat, reservat o actiu sense vacant', gesNota: 'S\'obrin en la web de la Conselleria (certificat digital, DNIe o Cl@ve). Mi Bolsa no veu ni guarda res del que hi faces.', nomT: 'La meua nòmina', nomS: 'Rebuts i certificat de retencions · certificat, Cl@ve o usuari GDI',
     nlT: 'No localitzable', nlNo: 'No estàs com a «no localitzable» ({0}).', nlSi: 'Apareixes com a NO LOCALITZABLE ({0}). Revisa el telèfon i el correu en la Conselleria:', estadoT: '🛡️ Penalitzacions i localització',
     pedir: '✉️ No està la teua categoria o departament? Demana-ho', pedirAsunto: 'Mi Bolsa Salut: demanar categoria o departament',
     actT: '📈 Activitat de la borsa', actMes: 'Nomenaments en {0}', actDep: '{0} en {1}', largos: 'llargs (vacants, interinitats)', cortos: 'curts (substitucions, eventuals…)', otros: 'altres',
@@ -542,6 +545,7 @@ function paso(msg) {
   const s = ((Date.now() - t0) / 1000).toFixed(1);
   registro.push(s + ' s · ' + msg);
   document.getElementById('ovS').textContent = msg;
+  if (/^(Contando|Saltando) .*tramo/.test(msg)) document.getElementById('fdS').textContent = msg.replace(/^.*tramo /, t('puestos') + ' ');
 }
 
 // Espera a que Cloudflare dé el visto bueno. Si no llega solo en 3 s, se enseña la página de la
@@ -635,10 +639,11 @@ async function irATramo(n, etiqueta) {
 
 // conNombre: filtra por tu nombre (para saber tu puesto). puesto: si se sabe, se pide la lista
 // completa, se salta a tu tramo y se cuentan también los tramos anteriores (todos los de delante).
-async function consultarDep(url, b, dep, etiqueta, conNombre = true, puesto = null, buscar = false) {
+async function consultarDep(url, b, dep, etiqueta, conNombre = true, puesto = null, buscar = false, alTenerte = null) {
   ov(t('act'), etiqueta);
   paso(etiqueta + ': abriendo la consulta');
-  await abrirNav(url);
+  if (precargaVale() && precarga.url === url) { paso('Formulario ya cargado'); precarga = null; }
+  else { precarga = null; await abrirNav(url); }
   await prepararPagina();
   if (!await esperar('window.__mb.listo()', 20000)) throw new Error('La página de la GVA no ha cargado');
   for (const [n, v] of [[0, b.cat], [1, b.turno], [2, dep]]) {
@@ -690,6 +695,8 @@ async function consultarDep(url, b, dep, etiqueta, conNombre = true, puesto = nu
   // Tramos anteriores al tuyo: toda esa gente también está delante
   let antes = { activos: 0, desactivados: 0, noDisp: 0, disponibles: 0, oferta: 0, especial: 0, total: 0, per: {} }, completos = true;
   const previos = rangos.filter(r => mio && r[1] < mio[0]);
+  // Ya se sabe tu situación: se enseña antes de contar los tramos de delante
+  if (alTenerte && previos.some(r => !vistos[r[0]])) alTenerte(res);
   for (const r of previos) {
     if (!vistos[r[0]]) {
       paso('Contando el tramo ' + r[0] + '-' + r[1]);
@@ -890,24 +897,32 @@ function resumir(res, b, puestoSabido = null) {
 }
 
 // Una bolsa y un departamento: primero tu puesto (si hace falta), luego la lista completa
-async function consultarBolsa(lista, b, dep, etiqueta) {
+async function consultarBolsa(lista, b, dep, etiqueta, temprano = null) {
   const prev = datos[clave(b, dep)];
   const conNombre = conNombreP();
   let sabido = b.puesto || (prev && prev.encontrado && prev.puesto) || null;
   let rA = null;
   if (conNombre && !sabido) {
+    // Primera vez: la consulta con tu nombre da tu puesto y tu situación en una sola página,
+    // y se enseñan enseguida; luego se cuenta a los de delante con la lista completa.
     try {
+      rA = resumir(await consultarDep(lista.url, b, dep, etiqueta, true), b);
+    } catch (e) { if (cancelado || e.message === 'TIEMPO') throw e; paso('Consulta con tu nombre: ' + e.message); }
+    if (rA && rA.encontrado) {
+      sabido = rA.puesto; paso('Tu puesto: ' + sabido);
+      if (temprano) temprano(Object.assign({}, rA, { delante: null }));
+    } else {
+      // Sin resultado con el nombre (tildes, orden…): se busca tu fila en la lista completa, tramo a tramo
+      paso('No apareces con tu nombre: se busca en la lista completa');
       const rL = resumir(await consultarDep(lista.url, b, dep, etiqueta, false, null, true), b);
-      if (rL.encontrado) { paso('Tu puesto: ' + rL.puesto); return rL; }
-      paso('No te encuentro en la lista completa: se prueba con tu nombre');
-    } catch (e) { if (cancelado || e.message === 'TIEMPO') throw e; paso('Lista completa: ' + e.message); }
-    rA = resumir(await consultarDep(lista.url, b, dep, etiqueta, true), b);
-    sabido = rA.puesto;
-    paso(sabido ? 'Tu puesto: ' + sabido : 'No apareces con ese nombre');
+      if (rL.encontrado || !rA) { paso(rL.encontrado ? 'Tu puesto: ' + rL.puesto : 'No te encuentro en la lista'); return rL; }
+      return rA;
+    }
   }
   let r = rA;
   if (sabido || !conNombre) {
-    const rB = resumir(await consultarDep(lista.url, b, dep, etiqueta, false, sabido), b, sabido);
+    const alTenerte = temprano && sabido ? res => temprano(resumir(Object.assign({}, res, { antes: null }), b, sabido)) : null;
+    const rB = resumir(await consultarDep(lista.url, b, dep, etiqueta, false, sabido, false, alTenerte), b, sabido);
     if (rB.encontrado || !conNombre) r = rB;
     else if (!rA) { r = rA = resumir(await consultarDep(lista.url, b, dep, etiqueta, true), b); }
   }
@@ -934,11 +949,17 @@ async function actualizar(forzar = false) {
   try {
     ov(t('act'), '', 0.03);
     paso('Buscando la última publicación');
-    await abrirNav(INDEX_URL);
-    if (verVisible) await NAV.mostrar({ titulo: t('webGva') });
-    await prepararPagina();
-    await esperar('!!window.__mb.lista()', 15000);
-    const lista = await ev('window.__mb.lista()');
+    if (precargaP) { paso('Esperando la precarga'); await Promise.race([precargaP, sleep(15000)]); }
+    let lista = null;
+    if (precargaVale()) { lista = precarga.lista; paso('Página ya precargada'); if (verVisible) await NAV.mostrar({ titulo: t('webGva') }); }
+    else {
+      precarga = null;
+      await abrirNav(INDEX_URL);
+      if (verVisible) await NAV.mostrar({ titulo: t('webGva') });
+      await prepararPagina();
+      await esperar('!!window.__mb.lista()', 15000);
+      lista = await ev('window.__mb.lista()');
+    }
     if (!lista) throw new Error('No encuentro la consulta de situación en la web de la GVA');
     paso('Publicación: ' + lista.texto.replace(/^.*\((\d+\/\d+\/\d+)\).*$/, '$1'));
     const ultima = store.get('ultimaPub', null);
@@ -953,7 +974,14 @@ async function actualizar(forzar = false) {
         // La lista es una foto del día de publicación: si ya la tenemos de esta publicación, no se vuelve a pedir
         if (prev && prev.pub === lista.texto && (prev.encontrado || prev.identificado) && !forzar) { prev.fecha = Date.now(); paso(etiqueta + ': sin cambios desde la última publicación'); continue; }
         limiteDep = Date.now() + 60000;
-        const r = await consultarBolsa(lista, b, dep, etiqueta);
+        const temprano = rt => {
+          if (!rt || !rt.encontrado) return;
+          datos[k] = Object.assign({}, rt, { fecha: Date.now(), pub: lista.texto, hist: prev && prev.hist, prev: prev && prev.prev, contando: true,
+            delante: rt.alcance === 'todo' ? rt.delante : (prev && prev.encontrado && prev.delante) || null });
+          enFondo(true);
+          const y = scrollY; pintar(); if (pestana !== 'inicio') scrollTo(0, y);
+        };
+        const r = await consultarBolsa(lista, b, dep, etiqueta, temprano);
         limiteDep = 0;
         novedades.push(...cambios(depName(dep), prev, r));
         datos[k] = Object.assign(r, { fecha: Date.now(), pub: lista.texto, hist: sumarHist(prev && prev.hist, r, lista.texto), prev: prev && prev.delante ? prev.delante : null });
@@ -963,6 +991,7 @@ async function actualizar(forzar = false) {
         errores.push(etiqueta + ': ' + e.message); paso('ERROR ' + etiqueta + ': ' + e.message);
         // Se apunta el fallo para no repetir la búsqueda sola cada vez que se abre la app
         const k = clave(b, dep), prev = datos[k];
+        if (prev && prev.contando) delete prev.contando;
         datos[k] = prev && !prev.fallo ? Object.assign(prev, { fecha: Date.now() }) : { fecha: Date.now(), pub: lista.texto, fallo: e.message };
         store.set('datos', datos);
       }
@@ -978,13 +1007,17 @@ async function actualizar(forzar = false) {
     const bien = !errores.length && !cancelado;
     limiteBusqueda = 0; cancelado = false;
     try { await conTiempo(NAV.cerrar(), 5000, ''); } catch (e) {}
-    actualizando = false; ovOff();
+    const habiaFondo = fondo;
+    precarga = null;
+    actualizando = false; enFondo(false); ovOff();
+    Object.values(datos).forEach(x => { if (x && x.contando) delete x.contando; });
     store.set('errores', errores);
     setTimeout(() => { anuncioCadaTanto(); extrasAuto(); }, 600);
     programarAvisos();
     store.set('registro', registro);
-    pestana = 'inicio'; store.set('tab', pestana);
-    pintar(); window.scrollTo(0, 0);
+    // Si ya estabas mirando la app mientras contaba, no se te cambia de pestaña
+    if (!habiaFondo) { pestana = 'inicio'; store.set('tab', pestana); pintar(); window.scrollTo(0, 0); }
+    else { const y = scrollY; pintar(); scrollTo(0, y); }
     actualizarWidget();
     if (bien) pedirValoracion();
   }
@@ -1129,14 +1162,23 @@ const cap = s => (s || '').split(' ').map((w, i) => {
 const catCorta = c => cap(catName(c));
 const sitCorta = s => cap((s || '').replace(/^SITUACION\s*/, ''));
 const fechaTxt = tx => { const m = (tx || '').match(/(\d{1,2}\/\d{1,2}\/\d{4})/); return m ? m[1] : ''; };
+// Segundo plano: cuando ya se ve tu resultado, la búsqueda sigue con una barra fina arriba
+let fondo = false;
+function enFondo(on) {
+  fondo = on;
+  const f = document.getElementById('fondo');
+  if (on) { ovOff(); document.getElementById('fdT').textContent = t('contando'); document.getElementById('fdX').textContent = '✕ ' + t('cancelar2'); }
+  f.style.display = on ? 'flex' : 'none';
+}
 function ov(tt, s, frac) {
+  if (fondo) { if (typeof frac === 'number') progreso(frac); return; }
   document.getElementById('ovXt').textContent = t('cancelar2');
   document.getElementById('ovT').textContent = tt; document.getElementById('ovS').textContent = s || '';
   if (typeof frac === 'number') progreso(frac);
   document.getElementById('overlay').style.display = 'flex';
 }
 function progreso(frac, s) {
-  document.getElementById('ovP').style.width = Math.max(5, Math.min(100, frac * 100)) + '%';
+  document.getElementById('ovP').style.width = document.getElementById('fdP').style.width = Math.max(5, Math.min(100, frac * 100)) + '%';
   if (s) document.getElementById('ovT').textContent = s;
 }
 function ovOff() { document.getElementById('overlay').style.display = 'none'; }
@@ -1170,7 +1212,30 @@ const gruposCat = () => [{ t: t('ses'), ops: CATS.filter(c => SES_CATS.includes(
 const gruposDep = usados => [{ t: t('ses'), ops: DEPS.filter(d => SES_DEPS.includes(d[0]) && !usados.includes(d[0])) }, { t: t('depsT'), ops: DEPS.filter(d => !SES_DEPS.includes(d[0]) && !usados.includes(d[0])) }];
 
 // ───────────────────────── Pantalla «Mis bolsas» ─────────────────────────
+// Precarga: mientras la persona rellena sus datos, la web de la GVA se va cargando oculta en su
+// propio navegador (portada y formulario). Si Cloudflare ya ha dado el visto bueno, al pulsar
+// «Guardar y buscar» no hay que esperar. Solo se adelanta la carga: no se toca la verificación.
+let precarga = null, precargaP = null;
+const PRECARGA_MS = 4 * 60000;
+const precargaVale = () => precarga && Date.now() - precarga.t < PRECARGA_MS;
+function precargar() {
+  if (!NAV || actualizando || precargaP || precargaVale()) return;
+  precargaP = (async () => {
+    try {
+      await conTiempo(NAV.abrir({ url: INDEX_URL }), 20000, 'sin respuesta');
+      let lista = null;
+      for (let i = 0; i < 60 && !lista && !actualizando; i++) { await sleep(250); lista = await ev('window.__mb.lista()'); }
+      if (!lista || actualizando) return;
+      await conTiempo(NAV.abrir({ url: lista.url }), 20000, 'sin respuesta');
+      precarga = { lista, url: lista.url, t: Date.now() };
+      // Si no se llega a buscar, se cierra el navegador oculto
+      setTimeout(() => { if (precarga && !actualizando && !precargaVale()) { precarga = null; NAV.cerrar().catch(() => {}); } }, PRECARGA_MS + 1000);
+    } catch (e) { precarga = null; }
+    finally { precargaP = null; }
+  })();
+}
 function pantallaPerfil() {
+  precargar();
   const p = perfil ? JSON.parse(JSON.stringify(perfil)) : { ap1: '', ap2: '', nombre: '', bolsas: [{ id: 'b' + Date.now(), cat: '2000', turno: 'O', deps: [], puesto: null }] };
   const nuevo = !perfil;
   const dibujar = () => {
@@ -1364,7 +1429,7 @@ function tarjeta(b, dep) {
       <div class="badge"><span>${t('tuPuesto')}</span><b>${d.puesto}</b></div></div>
     ${d.perfil ? `<div class="perf">${t('perfiles')}: <b>${esc(d.perfil)}</b></div>` : ''}
     ${d.trabaja ? `<div class="perf">${t('trabajaEn')}: <b>${esc(d.trabaja)}</b></div>` : ''}
-    ${cifras(dl, true)}${perBloque(d)}${delta}${alc}
+    ${d.contando ? `<div class="note">⏳ ${t('contandoTxt')}</div>` : ''}${d.contando && !dl ? '' : cifras(dl, true)}${perBloque(d)}${delta}${alc}
     <div class="acciones"><button class="sec" data-share="${esc(k)}">↗︎ ${t('compartir')}</button></div>
   </div>`;
 }
@@ -1862,8 +1927,8 @@ function pintar() {
     html = `<div class="card"><div class="note" style="margin:0 0 10px">${hay && fx ? t('extraNota2', esc(fxTxt)) : t('extraNota')}</div><button class="sec" id="bExtra">↻ ${t('extraBtn')}</button></div>`
       + penalCard() + [...new Set(perfil.bolsas.map(b => b.cat))].map(c => actividadCard(c) + rankingCard(c)).join('');
   } else if (pestana === 'zona') {
-    html = misDatosCard() + `<div class="card"><button class="ajuste" id="aBar" style="border:0">${t('bBaremo')}<i>›</i></button></div>`
-      + puntosCard() + plazosCard();
+    html = misDatosCard() + gestionesCard() + nominaCard() + puntosCard() + plazosCard()
+      + `<div class="card"><button class="ajuste" id="aBar" style="border:0">${t('bBaremo')}<i>›</i></button></div>`;
   } else if (pestana === 'ajustes') {
     html = `<div class="card"><h2>${t('ajustesT')}</h2>
         <div class="ajuste" style="cursor:default">🌐 ${t('idioma')}<div class="seg" id="aLang" style="width:150px"><button data-v="es" class="${lang === 'es' ? 'on' : ''}">CAS</button><button data-v="va" class="${lang === 'va' ? 'on' : ''}">VAL</button></div></div>
@@ -1922,6 +1987,18 @@ function pintar() {
 }
 // ── Premium: pago único (3,99 €) que quita los anuncios. Producto «mibolsa_premium» en App Store Connect y Play Console ──
 const premiumNativo = () => !!(NAV && NAV.premiumEstado);
+// Mi zona: enlaces a los trámites oficiales (se abren fuera de la app; no se lee ni guarda nada)
+const GES_ACT = 'https://www.san.gva.es/es/web/recursos-humans/activacion-o-desactivacion-de-bolsa';
+const GES_VAC = 'https://www.san.gva.es/es/web/recursos-humans/disponible-para-vacantes';
+const NOMINA = 'https://nomina.san.gva.es/es/recibo-nominasan';
+const enlGes = (url, tit, sub) => `<a class="enl" href="${url}" target="_blank" rel="noopener">${tit} ↗︎<small style="display:block;font-weight:400;color:var(--muted)">${sub}</small></a>`;
+function gestionesCard() {
+  return `<div class="card"><h3>${t('gesT')}</h3>${enlGes(GES_ACT, '🔁 ' + t('gesAct'), t('gesActS'))}${enlGes(GES_VAC, '🚪 ' + t('gesVac'), t('gesVacS'))}
+    <div class="note">${t('gesNota')}</div></div>`;
+}
+function nominaCard() {
+  return `<div class="card" style="padding-top:4px;padding-bottom:4px">${enlGes(NOMINA, '🧾 ' + t('nomT'), t('nomS')).replace('class="enl"', 'class="enl" style="border-top:0"')}</div>`;
+}
 // Mi zona: los datos con los que se busca, a la vista, y un botón para cambiarlos
 function misDatosCard() {
   const nom = [perfil.nombre, perfil.ap1, perfil.ap2].filter(Boolean).join(' ');
@@ -2005,6 +2082,7 @@ pintar();
 // si no, se mira si la GVA ha sacado una publicación nueva y entonces se actualiza.
 const viejo = () => perfil && perfil.bolsas.some(b => b.deps.some(d => { const x = datos[clave(b, d)]; return !x || Date.now() - x.fecha > 6 * 3600e3; }));
 document.getElementById('ovX').onclick = () => { cancelado = true; paso('Cancelada por ti'); ovOff(); };
+document.getElementById('fdX').onclick = () => { cancelado = true; paso('Cancelada por ti'); enFondo(false); };
 const alAbrir = () => { if (viejo()) actualizar(); else comprobarPublicacion(); };
 programarAvisos();
 // Primero el consentimiento y el anuncio de apertura; después la búsqueda
