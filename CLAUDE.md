@@ -186,3 +186,4 @@ App (Android e iPhone, **Capacitor 8**, mismo sistema que La Meua Lliga) que ens
 - Sin probar en móvil. Android: juntar con la próxima versión.
 
 - 07/12/2026: Apple ya aprobó la 1.0.4 (124). La compilación de iPhone en GitHub vuelve a funcionar (firma y subida); `ios.yml` tiene la entrada `build` (número de compilación). Siguiente versión: **1.0.5** (`MARKETING_VERSION`).
+- 07/12/2026: 1.0.5 (125) subida a TestFlight desde GitHub. Después: avisos «Antes de empezar» (Cloudflare) y «Nueva versión» como ventana centrada (`info(…, centro=true)`, clase `centro`, botón `main grad` con los colores de la app y «Ahora no»), porque el banner del anuncio tapaba la hoja de abajo.

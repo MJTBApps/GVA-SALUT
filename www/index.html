@@ -149,6 +149,10 @@ a{color:var(--acc-ink)}
 /* Hoja de información (qué significa cada situación) */
 #info{position:fixed;inset:0;background:rgba(2,6,23,.45);display:none;z-index:31;align-items:flex-end;justify-content:center}
 #info .h{background:var(--card);width:100%;max-width:640px;max-height:85vh;border-radius:26px 26px 0 0;display:flex;flex-direction:column;padding:14px 18px calc(env(safe-area-inset-bottom) + 18px)}
+#info.centro{align-items:center;padding:20px}#info.centro .h{border-radius:24px;max-width:420px;padding:22px 20px;text-align:center}
+#info.centro .tira,#info.centro .hc button{display:none}#info.centro .hc{justify-content:center}#info.centro h3{font-size:20px;margin:0}
+.ico{width:60px;height:60px;margin:0 auto 12px;border-radius:50%;background:linear-gradient(135deg,var(--hero1),var(--hero2));display:flex;align-items:center;justify-content:center;font-size:28px}
+button.main.grad,:root button.main.grad,:root:not([data-theme="light"]) button.main.grad{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff}
 #info .tira{width:40px;height:5px;border-radius:5px;background:var(--line);margin:0 auto 10px}
 #info .hc{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 #info .lista{overflow:auto;font-size:16px}#info p{margin:8px 0}#info .note{font-size:13px}
@@ -936,8 +940,10 @@ async function actualizar(forzar = false) {
   if (actualizando || !perfil) return;
   if (!store.get('cfAviso', false)) {
     store.set('cfAviso', true);
-    info(t('cfT'), `<p style="font-size:16px;line-height:1.45">${t('cfAviso')}</p><button id="bCfOk" style="margin-top:12px">${t('cfOk')}</button>`);
+    info(t('cfT'), `<div class="ico" aria-hidden="true">☑️</div><p style="font-size:16px;line-height:1.5;color:var(--muted)">${t('cfAviso')}</p>
+      <button class="main grad" id="bCfOk">🔍 ${t('cfOk')}</button><button class="link" id="bCfNo" style="display:block;margin:12px auto 0">${t('actLuego')}</button>`, true);
     document.getElementById('bCfOk').onclick = () => { document.getElementById('info').style.display = 'none'; actualizar(forzar); };
+    document.getElementById('bCfNo').onclick = () => { document.getElementById('info').style.display = 'none'; store.set('cfAviso', false); };
     return;
   }
   if (!NAV) { demo(); return; }
@@ -1777,8 +1783,10 @@ function barraPestanas(visible) {
 }
 
 // ── Hoja de información: qué significa cada situación ──
-function info(titulo, html) {
+// centro: ventana en medio de la pantalla (el banner del anuncio va abajo y no la tapa)
+function info(titulo, html, centro = false) {
   const I = document.getElementById('info');
+  I.classList.toggle('centro', !!centro);
   document.getElementById('infoT').textContent = titulo;
   document.getElementById('infoL').innerHTML = html;
   const cerrar = () => { I.style.display = 'none'; };
@@ -2044,7 +2052,7 @@ async function comprobarVersion() {
     const r = await Promise.race([NAV.actualizacion(), sleep(12000).then(() => null)]);
     if (!r || !r.hay || actualizando) return;
     const v = ES_IOS && r.version ? ' (' + r.version + ')' : '';
-    info(t('actT'), `<p style="font-size:16px;line-height:1.45">${esc(t('actTxt', v))}</p><button id="bActOk" style="margin-top:12px">${t('actBtn')}</button><button class="link" id="bActNo" style="display:block;margin:10px auto 0">${t('actLuego')}</button>`);
+    info(t('actT'), `<div class="ico" aria-hidden="true">⬆️</div><p style="font-size:16px;line-height:1.5;color:var(--muted)">${esc(t('actTxt', v))}</p><button class="main grad" id="bActOk">${t('actBtn')}</button><button class="link" id="bActNo" style="display:block;margin:12px auto 0">${t('actLuego')}</button>`, true);
     const cerrar = () => { document.getElementById('info').style.display = 'none'; };
     document.getElementById('bActOk').onclick = () => { cerrar(); NAV.tienda().catch(() => {}); };
     document.getElementById('bActNo').onclick = cerrar;
