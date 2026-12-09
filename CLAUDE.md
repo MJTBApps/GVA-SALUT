@@ -191,3 +191,8 @@ App (Android e iPhone, **Capacitor 8**, mismo sistema que La Meua Lliga) que ens
 - 07/12/2026: cabecera de Bolsa como la de Inicio (línea «Actualizado» + botón pequeño `bExtra`). Nota discreta bajo «Mi nómina» (`nomLenta`): el servidor de nomina.san.gva.es (campusvirtual.chguv2) contesta a ratos en 0,2 s y a ratos tarda 40 s o más.
 - 07/12/2026: iPhone **1.0.5 (compilación 127, Codemagic)** enviada a revisión de Apple, publicación automática. Novedades: búsqueda más rápida, Bolsa en segundo plano, accesos de Mi zona (gestiones y nómina), avisos centrados. Android: estos cambios aún no subidos a Play.
 - 07/12/2026: Android **1013 (1.0.13)** subida a la prueba cerrada «Alpha» y enviada a revisión de Google (mismos cambios que iPhone 1.0.5).
+
+## 1.0.6 (09/12/2026)
+
+- `MARKETING_VERSION=1.0.6` en ios.yml y codemagic.yaml. Cambio: «+ Añadir otra bolsa» empieza sin departamentos (antes copiaba los de la anterior).
+- Publicación: los workflows solo suben a TestFlight; el envío a revisión y la opción «Publicar automáticamente esta versión» se eligen en App Store Connect (siempre automática, sin esperar confirmación).
