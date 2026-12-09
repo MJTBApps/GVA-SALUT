@@ -1295,7 +1295,7 @@ function pantallaPerfil() {
     else if (el.dataset.dep !== undefined) { const b = p.bolsas[+el.dataset.dep]; hoja(t('buscarDep'), gruposDep(b.deps), '', v => { b.deps.push(v); dibujar(); }); }
     else if (el.dataset.x) { const [i, d] = el.dataset.x.split('|'); p.bolsas[+i].deps = p.bolsas[+i].deps.filter(x => x !== d); dibujar(); }
     else if (el.dataset.q !== undefined) { p.bolsas.splice(+el.dataset.q, 1); dibujar(); }
-    else if (el.id === 'fMas') { const u = p.bolsas[p.bolsas.length - 1]; p.bolsas.push({ id: 'b' + Date.now(), cat: u.cat, turno: u.turno === 'O' ? 'P' : 'O', deps: u.deps.slice(), puesto: null }); dibujar(); }
+    else if (el.id === 'fMas') { const u = p.bolsas[p.bolsas.length - 1]; p.bolsas.push({ id: 'b' + Date.now(), cat: u.cat, turno: u.turno === 'O' ? 'P' : 'O', deps: [], puesto: null }); dibujar(); }
     else if (el.id === 'fCancel') { $app.onclick = null; pintar(); }
     else if (el.id === 'fOk') {
       if (p.bolsas.some(b => !b.deps.length)) { document.getElementById('fErr').innerHTML = '<div class="err">' + t('faltaDep') + '</div>'; return; }
