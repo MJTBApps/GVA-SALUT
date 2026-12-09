@@ -197,3 +197,4 @@ App (Android e iPhone, **Capacitor 8**, mismo sistema que La Meua Lliga) que ens
 - `MARKETING_VERSION=1.0.6` en ios.yml y codemagic.yaml. Cambio: «+ Añadir otra bolsa» empieza sin departamentos (antes copiaba los de la anterior).
 - Publicación: los workflows solo suben a TestFlight; el envío a revisión y la opción «Publicar automáticamente esta versión» se eligen en App Store Connect (siempre automática, sin esperar confirmación).
 - 09/12/2026: iPhone **1.0.6 (compilación 128, Codemagic #27)** enviada a revisión de Apple, publicación automática tras aprobarse. La 1.0.5 ya estaba publicada. Android: el cambio va con la próxima versión.
+- 09/12/2026: Android **1014 (1.0.14)** (GitHub Actions run 14, commit e682e8a) subida a la prueba cerrada «Alpha» y enviada a revisión de Google (1013 ya estaba publicada). Copia del AAB en `~/Desktop/MiBolsa-AAB/mi-bolsa-1014.aab`.
