@@ -203,3 +203,9 @@ App (Android e iPhone, **Capacitor 8**, mismo sistema que La Meua Lliga) que ens
 
 - Google concedió el acceso a producción. Versión de producción **1014 (1.0.14)** con lanzamiento completo, en todos los países (177 + «resto del mundo»), aprobada y **publicada el mismo 12/12/2026** (https://play.google.com/store/apps/details?id=es.mjtbapps.mibolsa).
 - 12/12/2026: en AdMob, la app Android «Mi Bolsa Sanidad» (~4767202281, la misma de siempre) enlazada con la ficha de Google Play `es.mjtbapps.mibolsa` y verificada. AdMob la revisa (2–3 días); mientras, «Serv. anuncios limit.».
+
+## Celebración y animación de entrada (12/12/2026, para iPhone 1.0.7 / Android 1015)
+
+- Animación de entrada (`#splash`, ~2 s: logo con rebote, nombre y subtítulo `spSub`) solo al abrir la app de cero. El anuncio de apertura espera a `splashListo`.
+- Celebración al acabar una búsqueda con publicación nueva (`celebracion()` por bolsa, `mostrarCelebracion()` enseña la mejor): pasa a activo (nivel 4), 0 disponibles delante (3), cruza un hito 100/50/25/10/5 (2), o ≥5 disponibles menos delante (1). Una vez por publicación y bolsa (store `celebrado`). Ventana centrada con confeti (`confeti()`, canvas), «Compartir mi avance» y vibración (`vibrar` del complemento: iPhone `UINotificationFeedbackGenerator` .success, Android `Vibrator` + permiso `VIBRATE`). Ese día no sale el intersticial ni la petición de valoración. Interruptor en Ajustes (`celebrarOn`).
+- Sin probar en móvil (vibración y animación real).

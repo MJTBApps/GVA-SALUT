@@ -28,7 +28,8 @@ public class NavegadorPlugin: CAPPlugin, CAPBridgedPlugin, WKNavigationDelegate 
         CAPPluginMethod(name: "version", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "actualizacion", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "tienda", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "valorar", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "valorar", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "vibrar", returnType: CAPPluginReturnPromise)
     ]
 
     private var capa: UIView?
@@ -301,6 +302,16 @@ public class NavegadorPlugin: CAPPlugin, CAPBridgedPlugin, WKNavigationDelegate 
     @objc func tienda(_ call: CAPPluginCall) {
         DispatchQueue.main.async {
             if let u = URL(string: "itms-apps://apps.apple.com/app/id\(Self.appStoreId)") { UIApplication.shared.open(u) }
+            call.resolve()
+        }
+    }
+
+    /// Vibración de «éxito» del sistema para las celebraciones.
+    @objc func vibrar(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            let g = UINotificationFeedbackGenerator()
+            g.prepare()
+            g.notificationOccurred(.success)
             call.resolve()
         }
     }

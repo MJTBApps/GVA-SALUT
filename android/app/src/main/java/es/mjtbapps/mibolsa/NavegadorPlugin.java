@@ -280,6 +280,26 @@ public class NavegadorPlugin extends Plugin {
         call.resolve();
     }
 
+    /** Vibración corta de celebración (doble toque). */
+    @PluginMethod
+    public void vibrar(PluginCall call) {
+        try {
+            android.os.Vibrator v;
+            if (android.os.Build.VERSION.SDK_INT >= 31) {
+                android.os.VibratorManager m = (android.os.VibratorManager) getContext().getSystemService(Context.VIBRATOR_MANAGER_SERVICE);
+                v = m.getDefaultVibrator();
+            } else {
+                v = (android.os.Vibrator) getContext().getSystemService(Context.VIBRATOR_SERVICE);
+            }
+            if (v != null && v.hasVibrator()) {
+                long[] patron = {0, 40, 70, 60};
+                if (android.os.Build.VERSION.SDK_INT >= 26) v.vibrate(android.os.VibrationEffect.createWaveform(patron, -1));
+                else v.vibrate(patron, -1);
+            }
+        } catch (Exception e) {}
+        call.resolve();
+    }
+
     /** Hoja nativa de valoración de Google Play (Google decide si se enseña). */
     @PluginMethod
     public void valorar(PluginCall call) {
