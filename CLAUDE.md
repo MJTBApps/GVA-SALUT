@@ -202,3 +202,4 @@ App (Android e iPhone, **Capacitor 8**, mismo sistema que La Meua Lliga) que ens
 ## Producción en Google Play (12/12/2026)
 
 - Google concedió el acceso a producción. Versión de producción **1014 (1.0.14)** con lanzamiento completo, en todos los países (177 + «resto del mundo»), aprobada y **publicada el mismo 12/12/2026** (https://play.google.com/store/apps/details?id=es.mjtbapps.mibolsa).
+- 12/12/2026: en AdMob, la app Android «Mi Bolsa Sanidad» (~4767202281, la misma de siempre) enlazada con la ficha de Google Play `es.mjtbapps.mibolsa` y verificada. AdMob la revisa (2–3 días); mientras, «Serv. anuncios limit.».
