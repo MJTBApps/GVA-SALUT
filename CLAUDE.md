@@ -201,4 +201,4 @@ App (Android e iPhone, **Capacitor 8**, mismo sistema que La Meua Lliga) que ens
 
 ## Producción en Google Play (12/12/2026)
 
-- Google concedió el acceso a producción. Versión de producción **1014 (1.0.14)** con lanzamiento completo, en todos los países (177 + «resto del mundo»), enviada a revisión el 12/12/2026. La publicación gestionada está desactivada: se publica sola cuando Google la apruebe.
+- Google concedió el acceso a producción. Versión de producción **1014 (1.0.14)** con lanzamiento completo, en todos los países (177 + «resto del mundo»), aprobada y **publicada el mismo 12/12/2026** (https://play.google.com/store/apps/details?id=es.mjtbapps.mibolsa).
