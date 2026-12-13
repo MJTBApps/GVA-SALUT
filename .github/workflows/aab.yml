@@ -6,6 +6,12 @@ name: Google Play (AAB)
 # Están en ~/MiBolsa-claves del iMac (mibolsa-play-subida.jks.b64 y play.properties). Hay que guardar copia.
 on:
   workflow_dispatch:
+    inputs:
+      pruebas:
+        description: 'Anuncios de PRUEBA (sí = prueba cerrada Alpha; no = producción, anuncios de verdad)'
+        type: choice
+        options: ['si', 'no']
+        default: 'si'
 
 permissions:
   contents: read
@@ -23,6 +29,12 @@ jobs:
           java-version: 21
       - name: Comprobar que las dos copias de la app son iguales
         run: cmp www/index.html android/app/src/main/assets/public/index.html
+      - name: Anuncios de prueba (versión de prueba cerrada)
+        if: ${{ inputs.pruebas == 'si' }}
+        run: |
+          sed -i 's#/\*PRUEBAS\*/false#/*PRUEBAS*/true#' android/app/src/main/assets/public/index.html
+          grep -q '/\*PRUEBAS\*/true' android/app/src/main/assets/public/index.html
+          echo "::notice::AAB con ANUNCIOS DE PRUEBA: solo para la prueba cerrada, no para producción"
       - name: Clave de subida (solo en este ejecutor)
         env:
           B64: ${{ secrets.MIBOLSA_PLAY_KEYSTORE_B64 }}

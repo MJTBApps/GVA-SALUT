@@ -210,3 +210,8 @@ App (Android e iPhone, **Capacitor 8**, mismo sistema que La Meua Lliga) que ens
 - Celebración al acabar una búsqueda con publicación nueva (`celebracion()` por bolsa, `mostrarCelebracion()` enseña la mejor): pasa a activo (nivel 4), 0 disponibles delante (3), cruza un hito 100/50/25/10/5 (2), o ≥5 disponibles menos delante (1). Una vez por publicación y bolsa (store `celebrado`). Ventana centrada con confeti (`confeti()`, canvas), «Compartir mi avance» y vibración (`vibrar` del complemento: iPhone `UINotificationFeedbackGenerator` .success, Android `Vibrator` + permiso `VIBRATE`). Ese día no sale el intersticial ni la petición de valoración. Interruptor en Ajustes (`celebrarOn`).
 - Sin probar en móvil (vibración y animación real).
 - 12/12/2026: iPhone **1.0.7 (compilación 129, Codemagic #28, commit 355dcb2)** subida a TestFlight. Falta probarla y enviarla a revisión en App Store Connect.
+
+## Suspensión de AdMob y anuncios de prueba (13/12/2026)
+
+- AdMob suspendió la cuenta 29 días por clics inválidos (clics de los testers en anuncios reales). Recurso: lo envía el usuario desde AdMob.
+- **Desde ahora las versiones de prueba solo llevan anuncios de prueba de Google** (`PRUEBAS`, `ADS_PRUEBA`, `isTesting`, `initializeForTesting`). iPhone: el método `version` del complemento devuelve `pruebas` (recibo `sandboxReceipt` de TestFlight, o DEBUG); el mismo binario en la App Store da anuncios de verdad. Android: `apk.yml` siempre de prueba; `aab.yml` tiene la entrada `pruebas` (por defecto `si` = Alpha). **Para producción de Play hay que compilar otro AAB con `pruebas = no`**: no promocionar a producción un AAB de la Alpha.

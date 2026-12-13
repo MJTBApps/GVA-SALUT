@@ -280,7 +280,13 @@ public class NavegadorPlugin: CAPPlugin, CAPBridgedPlugin, WKNavigationDelegate 
     }
 
     @objc func version(_ call: CAPPluginCall) {
-        call.resolve(["version": versionInstalada(), "build": Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? ""])
+        // pruebas = TestFlight (recibo «sandboxReceipt») o compilación de Xcode: anuncios de prueba
+        let recibo = Bundle.main.appStoreReceiptURL?.lastPathComponent ?? ""
+        var pruebas = recibo == "sandboxReceipt"
+        #if DEBUG
+        pruebas = true
+        #endif
+        call.resolve(["version": versionInstalada(), "build": Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "", "pruebas": pruebas])
     }
 
     /// Compara la versión instalada con la de la App Store (consulta pública de iTunes).

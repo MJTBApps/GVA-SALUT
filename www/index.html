@@ -1900,6 +1900,13 @@ const ES_IOS = !!(window.Capacitor && Capacitor.getPlatform && Capacitor.getPlat
 const ADS = ES_IOS
   ? { activo: true, banner: 'ca-app-pub-1535697166232113/9848585686', inicio: 'ca-app-pub-1535697166232113/8846048090', inter: 'ca-app-pub-1535697166232113/6212593004', cadaMin: 2 }
   : { activo: true, banner: 'ca-app-pub-1535697166232113/3454120610', inicio: 'ca-app-pub-1535697166232113/6709793163', inter: 'ca-app-pub-1535697166232113/1732798652', cadaMin: 2 };
+// Versiones de prueba (TestFlight, prueba cerrada de Play, APK): solo anuncios de prueba de Google, para que
+// ningún clic de testers cuente como inválido. La App Store y la producción de Play llevan anuncios de verdad.
+// iPhone lo sabe solo (recibo de TestFlight); Android lo marca el workflow al compilar (línea de abajo).
+let PRUEBAS = /*PRUEBAS*/false;
+const ADS_PRUEBA = ES_IOS
+  ? { banner: 'ca-app-pub-3940256099942544/2435281174', inicio: 'ca-app-pub-3940256099942544/5575463023', inter: 'ca-app-pub-3940256099942544/4411468910' }
+  : { banner: 'ca-app-pub-3940256099942544/9214589741', inicio: 'ca-app-pub-3940256099942544/9257395921', inter: 'ca-app-pub-3940256099942544/1033173712' };
 const ADMOB = () => window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform() && Capacitor.Plugins && Capacitor.Plugins.AdMob;
 const conAnuncios = () => ADS.activo && !store.get('premium', false) && !!ADMOB();
 let ultimoInter = 0, adsListos = false;
@@ -1911,27 +1918,29 @@ async function anunciosIniciar() {
   if (!conAnuncios()) { adLog('sin anuncios: ' + (store.get('premium', false) ? 'premium' : !ADMOB() ? 'sin complemento' : 'desactivados')); return; }
   const A = ADMOB();
   try {
+    if (ES_IOS && NAV) { try { const v = await NAV.version(); if (v && v.pruebas) PRUEBAS = true; } catch (e) {} }
+    if (PRUEBAS) { Object.assign(ADS, ADS_PRUEBA); adLog('versión de prueba: anuncios de prueba'); }
     let c = await A.requestConsentInfo();
     adLog('consentimiento: ' + c.status + (c.isConsentFormAvailable ? ' (formulario)' : ''));
     if (c.isConsentFormAvailable && c.status === 'REQUIRED') { c = await A.showConsentForm(); adLog('tras formulario: ' + c.status); }
     if (c && c.canRequestAds === false) { adLog('Google no deja pedir anuncios (consentimiento)'); return; }
     if (ES_IOS) { try { const r = await A.requestTrackingAuthorization(); adLog('seguimiento: ' + JSON.stringify(r || '')); } catch (e) { adLog('seguimiento: ' + adMsg(e)); } }
-    await A.initialize();
+    await A.initialize(PRUEBAS ? { initializeForTesting: true } : {});
     adLog('AdMob iniciado');
     adsListos = true;
     document.body.classList.add('con-anuncio');
     const alto = (document.getElementById('tabs').offsetHeight || 64);
-    A.showBanner({ adId: ADS.banner, adSize: 'ADAPTIVE_BANNER', position: 'BOTTOM_CENTER', margin: alto }).then(() => adLog('banner pedido')).catch(e => adLog('banner: ' + adMsg(e)));
+    A.showBanner({ adId: ADS.banner, isTesting: PRUEBAS, adSize: 'ADAPTIVE_BANNER', position: 'BOTTOM_CENTER', margin: alto }).then(() => adLog('banner pedido')).catch(e => adLog('banner: ' + adMsg(e)));
     if (A.addListener) {
       A.addListener('bannerAdFailedToLoad', e => adLog('banner falló: ' + adMsg(e)));
       A.addListener('bannerAdLoaded', () => adLog('banner cargado'));
     }
-    try { await A.loadAppOpen({ adId: ADS.inicio }); await A.showAppOpen(); ultimoInter = Date.now(); adLog('apertura mostrado'); } catch (e) { adLog('apertura: ' + adMsg(e)); }
+    try { await A.loadAppOpen({ adId: ADS.inicio, isTesting: PRUEBAS }); await A.showAppOpen(); ultimoInter = Date.now(); adLog('apertura mostrado'); } catch (e) { adLog('apertura: ' + adMsg(e)); }
   } catch (e) { adLog('error: ' + adMsg(e)); }
 }
 async function anuncioPantalla(id) {
   if (!adsListos || !conAnuncios() || !id || actualizando) return;
-  try { await ADMOB().prepareInterstitial({ adId: id }); await ADMOB().showInterstitial(); ultimoInter = Date.now(); adLog('intersticial mostrado'); } catch (e) { adLog('intersticial: ' + adMsg(e)); }
+  try { await ADMOB().prepareInterstitial({ adId: id, isTesting: PRUEBAS }); await ADMOB().showInterstitial(); ultimoInter = Date.now(); adLog('intersticial mostrado'); } catch (e) { adLog('intersticial: ' + adMsg(e)); }
 }
 function anuncioCadaTanto() { if (Date.now() - ultimoInter > ADS.cadaMin * 60000) anuncioPantalla(ADS.inter); }
 

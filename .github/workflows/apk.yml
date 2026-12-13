@@ -19,6 +19,10 @@ jobs:
           java-version: 21
       - name: Comprobar que las dos copias de la app son iguales
         run: cmp www/index.html android/app/src/main/assets/public/index.html
+      - name: Anuncios de prueba (la APK es siempre de prueba)
+        run: |
+          sed -i 's#/\*PRUEBAS\*/false#/*PRUEBAS*/true#' android/app/src/main/assets/public/index.html
+          grep -q '/\*PRUEBAS\*/true' android/app/src/main/assets/public/index.html
       - name: Firma fija (opcional)
         env:
           MIBOLSA_KEYSTORE_B64: ${{ secrets.MIBOLSA_KEYSTORE_B64 }}
