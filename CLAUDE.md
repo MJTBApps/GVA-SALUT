@@ -215,3 +215,7 @@ App (Android e iPhone, **Capacitor 8**, mismo sistema que La Meua Lliga) que ens
 
 - AdMob suspendió la cuenta 29 días por clics inválidos (clics de los testers en anuncios reales). Recurso: lo envía el usuario desde AdMob.
 - **Desde ahora las versiones de prueba solo llevan anuncios de prueba de Google** (`PRUEBAS`, `ADS_PRUEBA`, `isTesting`, `initializeForTesting`). iPhone: el método `version` del complemento devuelve `pruebas` (recibo `sandboxReceipt` de TestFlight, o DEBUG); el mismo binario en la App Store da anuncios de verdad. Android: `apk.yml` siempre de prueba; `aab.yml` tiene la entrada `pruebas` (por defecto `si` = Alpha). **Para producción de Play hay que compilar otro AAB con `pruebas = no`**: no promocionar a producción un AAB de la Alpha.
+
+## Aviso a las 8:00 (16/12/2026)
+
+- Aviso de publicación a las 8:00 (antes 10:00) y Android `setAndAllowWhileIdle`. iPhone **1.0.7 (compilación 130, GitHub ios.yml)** en TestFlight. Android: AAB **1016** (`pruebas=no`) en producción y **1015** (`pruebas=si`) en «Alpha», enviados a revisión de Google el 16/12/2026 (copias en `~/Desktop/MiBolsa-AAB/`).
