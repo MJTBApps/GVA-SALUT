@@ -226,3 +226,4 @@ App (Android e iPhone, **Capacitor 8**, mismo sistema que La Meua Lliga) que ens
 - `esPrem()` (sin compras nativas, en el ordenador, se ve todo), `pedirPremium(motivo)` (ventana centrada con la lista `premLista`).
 - No hecho: aviso de cambio de puesto con la app cerrada (haría falta consultar en segundo plano y Turnstile no se puede enseñar ahí).
 - No publicar en notas de tienda la hora de los avisos (información para la competencia).
+- 16/12/2026: Premium ampliado compilado: iPhone **1.0.8 (compilación 131, GitHub)** en TestFlight (sin enviar a revisión) y Android **1017** (`pruebas=si`) subida a «Alpha» y enviada a revisión de Google (copia en `~/Desktop/MiBolsa-AAB/mi-bolsa-1017-alpha.aab`). Falta probar en móvil el camino gratis (límites, 3 meses, widget) y la compra.
