@@ -219,3 +219,10 @@ App (Android e iPhone, **Capacitor 8**, mismo sistema que La Meua Lliga) que ens
 ## Aviso a las 8:00 (16/12/2026)
 
 - Aviso de publicación a las 8:00 (antes 10:00) y Android `setAndAllowWhileIdle`. iPhone **1.0.7 (compilación 130, GitHub ios.yml)** enviada a revisión de Apple el 16/12/2026 (publicación automática). Android: AAB **1016** (`pruebas=no`) en producción y **1015** (`pruebas=si`) en «Alpha», enviados a revisión de Google el 16/12/2026 (copias en `~/Desktop/MiBolsa-AAB/`).
+
+## Premium ampliado (16/12/2026, sin publicar)
+
+- Premium (mismo producto `mibolsa_premium`, 3,99 €) ahora incluye: sin anuncios, bolsas y departamentos sin límite (gratis `LIM` = 2 bolsas y 2 departamentos por bolsa; lo que ya tenía la persona se conserva, solo se limita añadir), historial y gráfica completos (gratis: últimos 3 meses, `TRES_MESES`), rango de fechas en la estimación (`rangoEst`), widget (gratis: el widget pide hacerse Premium) e informe completo como imagen (`imagenInforme`/`compartirInforme`, botón en Evolución).
+- `esPrem()` (sin compras nativas, en el ordenador, se ve todo), `pedirPremium(motivo)` (ventana centrada con la lista `premLista`).
+- No hecho: aviso de cambio de puesto con la app cerrada (haría falta consultar en segundo plano y Turnstile no se puede enseñar ahí).
+- No publicar en notas de tienda la hora de los avisos (información para la competencia).

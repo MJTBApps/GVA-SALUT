@@ -65,6 +65,7 @@ button.main{width:100%;border:0;border-radius:16px;padding:16px;font:700 17px -a
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) button.main{color:#06201d}}
 :root[data-theme="dark"] button.main{color:#06201d}
 button.sec{border:0;border-radius:999px;padding:9px 14px;background:var(--soft);font:600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);cursor:pointer}
+ul.premL{margin:4px 0 14px;padding-left:20px;line-height:1.6;font-size:15px}button.link.prem{display:block;font-size:14px;text-align:left}
 button.link{border:0;background:none;color:var(--acc-ink);font:600 15px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:8px 0;cursor:pointer}
 .note{font-size:14px;color:var(--muted);margin-top:8px}
 .actres{margin:10px 0 12px;font-size:15px;line-height:1.45}
@@ -289,7 +290,7 @@ const T = {
     barDis: 'Diversidad funcional igual o superior al 33 %', barTotal: 'Total aproximado', barNota: 'Cálculo orientativo con el baremo publicado en el DOGV. Los méritos que cuentan son los que tenías en la fecha de corte de la edición y la puntuación oficial es la de la GVA. No incluye puestos de difícil cobertura.',
     extraBtn: 'Actualizar ahora', extraNota: 'La actividad de la bolsa (nombramientos) y las penalizaciones se cargan solas al entrar aquí (como mucho cada 12 horas).', extraNota2: 'Actualizado: {0}. Se vuelve a cargar solo cada 12 horas.',
     celAvance: '¡Has adelantado {0} puestos!', celAvanceSub: 'Tienes {0} disponibles menos delante en {1}.', celHito: '¡Ya estás entre los {0} primeros!', celHitoSub: 'Solo {0} disponibles delante en {1}.', celPrimero: '¡Eres el siguiente!', celPrimeroSub: 'No tienes a nadie disponible delante en {0}.', celActivo: '¡Enhorabuena por el contrato!', celActivoSub: 'Tu situación en {0} ha pasado a activo.', celMas: 'Y has subido en {0} departamentos más.', celMas1: 'Y has subido en otro departamento.', celComp: '📤 Compartir mi avance', celSeguir: 'Seguir', celOn: '🎉 Celebrar cuando avanzo en la bolsa (confeti y vibración)', spSub: 'Tu bolsa de Sanidad, de un vistazo',
-    tInicio: 'Inicio', tEvol: 'Evolución', tBolsa: 'Bolsa', tAjustes: 'Ajustes', tZona: 'Mi zona', premT: '⭐ Premium', premTxt: 'Quita todos los anuncios para siempre. Pago único, sin suscripción.', premBtn: 'Quitar anuncios · {0}', premRest: 'Ya lo compré: restaurar', premSi: '⭐ Eres premium: sin anuncios. ¡Gracias por apoyar la app!', premOk: '¡Listo! Ya no verás anuncios.', premPend: 'La compra está pendiente de confirmar. Cuando se confirme se quitarán los anuncios.', premNo: 'No hemos encontrado ninguna compra con esta cuenta.', premErr: 'No se pudo completar: {0}', zonaT: 'Mi zona', datosT: '🔎 Tus datos de búsqueda', sinNombre: 'Sin nombre: se busca por tu número de puesto', sinDeps: 'Sin departamentos', cambiarDatos: 'Cambiar datos o añadir bolsas', apar: '🎨 Apariencia', aAuto: 'Auto', aClaro: 'Claro', aOscuro: 'Oscuro', nfT: '😕 No te encontramos en esta bolsa',
+    tInicio: 'Inicio', tEvol: 'Evolución', tBolsa: 'Bolsa', tAjustes: 'Ajustes', tZona: 'Mi zona', premT: '⭐ Premium', premTxt: 'Pago único, sin suscripción. Para siempre:', premBtn: 'Hazte Premium · {0}', premRest: 'Ya lo compré: restaurar', premSi: '⭐ Eres Premium. ¡Gracias por apoyar la app! Tienes:', premOk: '¡Listo! Ya eres Premium.', premLista: ['Sin anuncios', 'Bolsas y departamentos sin límite (gratis: 2 bolsas y 2 departamentos por bolsa)', 'Todo tu historial y la gráfica completa (gratis: últimos 3 meses)', 'Estimación detallada: entre qué fechas te puede tocar', 'Widget en la pantalla de inicio', 'Informe completo de tu situación para guardar o compartir'], premLimB: 'Con la versión gratis puedes seguir 2 bolsas. Con Premium, todas las que quieras.', premLimD: 'Con la versión gratis puedes elegir 2 departamentos por bolsa. Con Premium, todos los que quieras.', premHist: '⭐ Ves los últimos 3 meses. Con Premium, todo tu historial.', premEst: '⭐ Con Premium: entre qué fechas te puede tocar.', premInf: '⭐ Informe completo', premInfP: 'El informe completo de tu situación es de Premium.', premWid: 'El widget es de Premium.', estRango: 'Entre {0} y {1}, según el ritmo del último mes y el de todo el periodo.', estHacia: 'Hacia {0}, según el ritmo del último mes y el de todo el periodo.', widPrem: 'Hazte Premium para verlo aquí', infT: 'Informe de mi situación', infHist: 'Historial', infFecha: 'Publicación', infDisp: 'Disp. delante', premVer: 'Ver qué incluye Premium', premPend: 'La compra está pendiente de confirmar. Cuando se confirme se quitarán los anuncios.', premNo: 'No hemos encontrado ninguna compra con esta cuenta.', premErr: 'No se pudo completar: {0}', zonaT: 'Mi zona', datosT: '🔎 Tus datos de búsqueda', sinNombre: 'Sin nombre: se busca por tu número de puesto', sinDeps: 'Sin departamentos', cambiarDatos: 'Cambiar datos o añadir bolsas', apar: '🎨 Apariencia', aAuto: 'Auto', aClaro: 'Claro', aOscuro: 'Oscuro', nfT: '😕 No te encontramos en esta bolsa',
     nfTxt: 'Puede que no estés inscrito/a en esta categoría, turno o departamento, o que tu nombre esté escrito de otra forma en la lista de la GVA (por ejemplo, con los dos apellidos o con tilde).', revisar: 'Revisar mis datos',
     evolVacia: 'Aquí verás la evolución cuando la app te haya encontrado en alguna bolsa.', idioma: 'Idioma', ajustesT: 'Ajustes', verWebC: 'Ver la web de la GVA mientras busca',
     barVolver: 'Volver', puntos: 'puntos', barServT: 'Servicios', barOpoT: 'Oposición', barFormT: 'Formación', barValT: 'Valenciano', barOtrosT: 'Otros'
@@ -366,7 +367,7 @@ const T = {
     barDis: 'Diversitat funcional igual o superior al 33 %', barTotal: 'Total aproximat', barNota: 'Càlcul orientatiu amb el barem publicat en el DOGV. Els mèrits que compten són els que tenies en la data de tall de l\'edició i la puntuació oficial és la de la GVA. No inclou llocs de difícil cobertura.',
     extraBtn: 'Actualitzar ara', extraNota: 'L\'activitat de la borsa (nomenaments) i les penalitzacions es carreguen soles en entrar ací (com a molt cada 12 hores).', extraNota2: 'Actualitzat: {0}. Es torna a carregar sol cada 12 hores.',
     celAvance: 'Has avançat {0} llocs!', celAvanceSub: 'Tens {0} disponibles menys davant en {1}.', celHito: 'Ja estàs entre els {0} primers!', celHitoSub: 'Només {0} disponibles davant en {1}.', celPrimero: 'Eres el següent!', celPrimeroSub: 'No tens ningú disponible davant en {0}.', celActivo: 'Enhorabona pel contracte!', celActivoSub: 'La teua situació en {0} ha passat a actiu.', celMas: 'I has pujat en {0} departaments més.', celMas1: 'I has pujat en un altre departament.', celComp: '📤 Compartir el meu avanç', celSeguir: 'Continuar', celOn: '🎉 Celebrar quan avance en la borsa (confeti i vibració)', spSub: 'La teua borsa de Sanitat, d\'un colp d\'ull',
-    tInicio: 'Inici', tEvol: 'Evolució', tBolsa: 'Borsa', tAjustes: 'Ajustos', tZona: 'La meua zona', premT: '⭐ Prèmium', premTxt: 'Lleva tots els anuncis per sempre. Pagament únic, sense subscripció.', premBtn: 'Llevar anuncis · {0}', premRest: 'Ja el vaig comprar: restaurar', premSi: '⭐ Eres prèmium: sense anuncis. Gràcies per donar suport a l\'app!', premOk: 'Fet! Ja no voràs anuncis.', premPend: 'La compra està pendent de confirmar. Quan es confirme es llevaran els anuncis.', premNo: 'No hem trobat cap compra amb este compte.', premErr: 'No s\'ha pogut completar: {0}', zonaT: 'La meua zona', datosT: '🔎 Les teues dades de cerca', sinNombre: 'Sense nom: es busca pel teu número de lloc', sinDeps: 'Sense departaments', cambiarDatos: 'Canviar dades o afegir borses', apar: '🎨 Aparença', aAuto: 'Auto', aClaro: 'Clar', aOscuro: 'Fosc', nfT: '😕 No t\'hem trobat en esta borsa',
+    tInicio: 'Inici', tEvol: 'Evolució', tBolsa: 'Borsa', tAjustes: 'Ajustos', tZona: 'La meua zona', premT: '⭐ Prèmium', premTxt: 'Pagament únic, sense subscripció. Per sempre:', premBtn: 'Fes-te Prèmium · {0}', premRest: 'Ja el vaig comprar: restaurar', premSi: '⭐ Eres Prèmium. Gràcies per donar suport a l\'app! Tens:', premOk: 'Fet! Ja eres Prèmium.', premLista: ['Sense anuncis', 'Borses i departaments sense límit (gratis: 2 borses i 2 departaments per borsa)', 'Tot el teu historial i la gràfica completa (gratis: últims 3 mesos)', 'Estimació detallada: entre quines dates et pot tocar', 'Widget en la pantalla d\'inici', 'Informe complet de la teua situació per a guardar o compartir'], premLimB: 'Amb la versió gratis pots seguir 2 borses. Amb Prèmium, totes les que vulgues.', premLimD: 'Amb la versió gratis pots triar 2 departaments per borsa. Amb Prèmium, tots els que vulgues.', premHist: '⭐ Veus els últims 3 mesos. Amb Prèmium, tot el teu historial.', premEst: '⭐ Amb Prèmium: entre quines dates et pot tocar.', premInf: '⭐ Informe complet', premInfP: 'L\'informe complet de la teua situació és de Prèmium.', premWid: 'El widget és de Prèmium.', estRango: 'Entre {0} i {1}, segons el ritme de l\'últim mes i el de tot el període.', estHacia: 'Cap a {0}, segons el ritme de l\'últim mes i el de tot el període.', widPrem: 'Fes-te Prèmium per a vore-ho ací', infT: 'Informe de la meua situació', infHist: 'Historial', infFecha: 'Publicació', infDisp: 'Disp. davant', premVer: 'Vore què inclou Prèmium', premPend: 'La compra està pendent de confirmar. Quan es confirme es llevaran els anuncis.', premNo: 'No hem trobat cap compra amb este compte.', premErr: 'No s\'ha pogut completar: {0}', zonaT: 'La meua zona', datosT: '🔎 Les teues dades de cerca', sinNombre: 'Sense nom: es busca pel teu número de lloc', sinDeps: 'Sense departaments', cambiarDatos: 'Canviar dades o afegir borses', apar: '🎨 Aparença', aAuto: 'Auto', aClaro: 'Clar', aOscuro: 'Fosc', nfT: '😕 No t\'hem trobat en esta borsa',
     nfTxt: 'Pot ser que no estigues inscrit/a en esta categoria, torn o departament, o que el teu nom estiga escrit d\'una altra manera en la llista de la GVA (per exemple, amb els dos cognoms o amb accent).', revisar: 'Revisar les meues dades',
     evolVacia: 'Ací voràs l\'evolució quan l\'app t\'haja trobat en alguna borsa.', idioma: 'Idioma', ajustesT: 'Ajustos', verWebC: 'Vore la web de la GVA mentre busca',
     barVolver: 'Tornar', puntos: 'punts', barServT: 'Serveis', barOpoT: 'Oposició', barFormT: 'Formació', barValT: 'Valencià', barOtrosT: 'Altres'
@@ -1140,7 +1141,8 @@ async function comprobarPublicacion() {
 }
 
 function actualizarWidget() {
-  if (!NAV || !NAV.widget) return;
+  if (!NAV || !NAV.widget || !perfil) return;
+  if (!esPrem()) { NAV.widget({ titulo: 'Mi Bolsa Salut', linea1: '⭐ Premium', linea2: t('widPrem') }).catch(() => {}); return; }
   for (const b of perfil.bolsas) for (const d of b.deps) {
     const x = datos[clave(b, d)];
     if (x && x.encontrado) {
@@ -1309,10 +1311,10 @@ function pantallaPerfil() {
     leerCampos();
     if (el.dataset.cat !== undefined) { const b = p.bolsas[+el.dataset.cat]; hoja(t('buscarCat'), gruposCat(), b.cat, v => { b.cat = v; dibujar(); }); }
     else if (el.parentNode.dataset.tu !== undefined) { p.bolsas[+el.parentNode.dataset.tu].turno = el.dataset.v; dibujar(); }
-    else if (el.dataset.dep !== undefined) { const b = p.bolsas[+el.dataset.dep]; hoja(t('buscarDep'), gruposDep(b.deps), '', v => { b.deps.push(v); dibujar(); }); }
+    else if (el.dataset.dep !== undefined) { const b = p.bolsas[+el.dataset.dep]; if (!esPrem() && b.deps.length >= LIM.deps) { pedirPremium(t('premLimD')); return; } hoja(t('buscarDep'), gruposDep(b.deps), '', v => { b.deps.push(v); dibujar(); }); }
     else if (el.dataset.x) { const [i, d] = el.dataset.x.split('|'); p.bolsas[+i].deps = p.bolsas[+i].deps.filter(x => x !== d); dibujar(); }
     else if (el.dataset.q !== undefined) { p.bolsas.splice(+el.dataset.q, 1); dibujar(); }
-    else if (el.id === 'fMas') { const u = p.bolsas[p.bolsas.length - 1]; p.bolsas.push({ id: 'b' + Date.now(), cat: u.cat, turno: u.turno === 'O' ? 'P' : 'O', deps: [], puesto: null }); dibujar(); }
+    else if (el.id === 'fMas') { if (!esPrem() && p.bolsas.length >= LIM.bolsas) { pedirPremium(t('premLimB')); return; } const u = p.bolsas[p.bolsas.length - 1]; p.bolsas.push({ id: 'b' + Date.now(), cat: u.cat, turno: u.turno === 'O' ? 'P' : 'O', deps: [], puesto: null }); dibujar(); }
     else if (el.id === 'fCancel') { $app.onclick = null; pintar(); }
     else if (el.id === 'fOk') {
       if (p.bolsas.some(b => !b.deps.length)) { document.getElementById('fErr').innerHTML = '<div class="err">' + t('faltaDep') + '</div>'; return; }
@@ -1356,8 +1358,17 @@ function cambios(nom, prev, r) {
   return out;
 }
 
+const TRES_MESES = 92 * 86400000;
 function grafica(h) {
-  const pts = (h || []).filter(p => typeof p.disp === 'number');
+  let pts = (h || []).filter(p => typeof p.disp === 'number');
+  let corta = '';
+  if (!esPrem() && pts.some(p => p.fp < Date.now() - TRES_MESES)) {
+    pts = pts.filter(p => p.fp >= Date.now() - TRES_MESES);
+    corta = `<button class="link prem" data-prem="hist">${t('premHist')}</button>`;
+  }
+  return graficaPts(pts) + corta;
+}
+function graficaPts(pts) {
   if (pts.length < 2) return '<div class="note">' + t('grafFalta') + '</div>';
   const W = 300, H = 76, max = Math.max(1, ...pts.map(p => p.disp)), n = pts.length;
   const xy = pts.map((p, i) => [8 + i * (W - 16) / (n - 1), 8 + (H - 16) * (1 - p.disp / max)]);
@@ -1400,7 +1411,20 @@ function estimacion(h, dl) {
   const porMes = baja / dias * 30, falta = dl.disponibles / (baja / dias);
   if (falta / 30 > MAX_MESES) return '<div class="est">' + t('mas10') + '</div>';
   const cuanto = falta < 14 ? t('dias', Math.max(1, Math.round(falta))) : falta < 60 ? t('semanas', Math.round(falta / 7)) : t('meses', Math.round(falta / 30));
-  return '<div class="est">' + t('estim', porMes < 1 ? porMes.toFixed(1) : Math.round(porMes), cuanto) + '</div>';
+  return '<div class="est">' + t('estim', porMes < 1 ? porMes.toFixed(1) : Math.round(porMes), cuanto) + '</div>' + rangoEst(de, dl, baja / dias);
+}
+
+// Premium: rango de fechas con el ritmo del último mes y el de todo el periodo
+function rangoEst(de, dl, rTodo) {
+  if (!esPrem()) return `<button class="link prem" data-prem="est">${t('premEst')}</button>`;
+  const z = de.z, desde = de.pts.filter(p => p.fp <= z.fp - 30 * 86400000).pop();
+  const rMes = desde ? (desde.disp - z.disp) / ((z.fp - desde.fp) / 86400000) : rTodo;
+  const r = [rTodo, rMes > 0 ? rMes : rTodo * 0.5].sort((a, b) => b - a);
+  r[0] *= 1.15; r[1] *= 0.85;  // margen: el ritmo cambia de una quincena a otra
+  const f1 = Date.now() + dl.disponibles / r[0] * 86400000, f2 = Date.now() + dl.disponibles / r[1] * 86400000;
+  if ((f2 - Date.now()) / 86400000 / 30 > MAX_MESES) return '';
+  const fl = ms => new Date(ms).toLocaleDateString(lang === 'va' ? 'ca-ES' : 'es-ES', { month: 'long', year: 'numeric' });
+  return '<div class="note">📅 ' + (fl(f1) === fl(f2) ? t('estHacia', fl(f1)) : t('estRango', fl(f1), fl(f2))) + '</div>';
 }
 
 function avisos() {
@@ -1472,7 +1496,8 @@ function evolucionCard(b, dep) {
   if (!d || !d.encontrado) return '';
   return `<div class="card res"><div class="top"><div style="min-width:0"><div class="kicker">${esc(catCorta(b.cat))} · ${turnoTxt(b.turno)}</div><div class="dep">${esc(cap(depName(dep)))}</div></div>
     <div class="badge"><span>${t('tuPuesto')}</span><b>${d.puesto}</b></div></div>
-    ${estimacion(d.hist, d.delante)}${prediccion(b, dep, d.delante)}${grafica(d.hist)}</div>`;
+    ${estimacion(d.hist, d.delante)}${prediccion(b, dep, d.delante)}${grafica(d.hist)}
+    <div class="acciones"><button class="sec" data-inf="${esc(clave(b, dep))}">📄 ${t('premInf')}</button></div></div>`;
 }
 
 // ───────────────────────── Actividad, predicción, comparación, penalizaciones, calendario ─────────────────────────
@@ -1774,6 +1799,56 @@ function imagenSituacion(b, dep) {
   g.fillStyle = '#94a3b8'; F(26, '500'); g.fillText('Mi Bolsa Salut · ' + (lang === 'va' ? 'app no oficial' : 'app no oficial') + ' · ' + fechaTxt(d.pub), 130, 975);
   return c.toDataURL('image/png');
 }
+// Premium: informe completo (situación, delante, estimación e historial) como imagen para guardar o compartir
+function imagenInforme(b, dep) {
+  const d = datos[clave(b, dep)], h = (d.hist || []).filter(p => typeof p.disp === 'number').slice(-24).reverse();
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1300 + h.length * 52;
+  const g = c.getContext('2d');
+  const F = (s, w) => { g.font = w + ' ' + s + 'px -apple-system, "Segoe UI", Roboto, sans-serif'; };
+  const R = (x, y, w, hh, r, col) => { g.fillStyle = col; g.beginPath(); g.roundRect ? g.roundRect(x, y, w, hh, r) : g.rect(x, y, w, hh); g.fill(); };
+  g.fillStyle = '#ffffff'; g.fillRect(0, 0, c.width, c.height);
+  const gr = g.createLinearGradient(0, 0, 1080, 0); gr.addColorStop(0, '#14b8a6'); gr.addColorStop(1, '#3b82f6');
+  g.fillStyle = gr; g.fillRect(0, 0, 1080, 190);
+  g.fillStyle = '#fff'; F(52, '800'); g.fillText(t('infT'), 70, 105); F(30, '600'); g.fillText(fechaTxt(d.pub) || '', 70, 155);
+  g.fillStyle = '#64748b'; F(34, '600'); g.fillText(catCorta(b.cat) + ' · ' + turnoTxt(b.turno), 70, 260);
+  g.fillStyle = '#1e293b'; F(56, '800'); g.fillText(cap(depName(dep)), 70, 330);
+  R(70, 370, 940, 190, 36, '#eef2f8');
+  g.fillStyle = '#64748b'; F(32, '600'); g.fillText(t('tuPuesto'), 110, 425);
+  g.fillStyle = '#0f766e'; F(100, '800'); g.fillText('#' + d.puesto, 110, 525);
+  g.fillStyle = '#1e293b'; F(36, '700'); g.textAlign = 'right'; g.fillText(sitCorta(d.situacion), 970, 425); g.textAlign = 'left';
+  let y = 620;
+  if (d.delante) {
+    const it = [[d.delante.disponibles, t('disp')], [d.delante.activos, t('activos')], [d.delante.desactivados, t('desact')], [d.delante.noDisp, t('noDisp')]];
+    g.fillStyle = '#64748b'; F(30, '600'); g.fillText(t('delante'), 70, y); y += 20;
+    it.forEach((x, i) => { const X = 70 + i * 238; R(X, y, 222, 130, 26, i ? '#eef2f8' : '#e0eaff');
+      g.fillStyle = i ? '#1e293b' : '#1d4ed8'; F(56, '800'); g.fillText(String(x[0]), X + 24, y + 70); g.fillStyle = '#64748b'; F(24, '600'); g.fillText(x[1], X + 24, y + 108); });
+    y += 190;
+  }
+  const est = document.createElement('div'); est.innerHTML = estimacion(d.hist, d.delante);
+  est.querySelectorAll('button').forEach(x => x.remove());
+  g.fillStyle = '#1e293b'; F(30, '600');
+  [...est.children].map(x => x.textContent.trim()).filter(Boolean).slice(0, 3)
+    .forEach(l => { const pal = l.split(' '); let lin = ''; pal.forEach(w => { if (g.measureText(lin + w).width > 940) { g.fillText(lin, 70, y); y += 42; lin = ''; } lin += w + ' '; }); g.fillText(lin, 70, y); y += 54; });
+  if (h.length) {
+    y += 20; g.fillStyle = '#64748b'; F(30, '700'); g.fillText(t('infHist'), 70, y); y += 50;
+    F(26, '700'); g.fillText(t('infFecha'), 70, y); g.fillText(t('tuPuesto'), 470, y); g.fillText(t('infDisp'), 750, y); y += 16;
+    h.forEach((p, i) => { y += 52; if (i % 2 === 0) R(56, y - 38, 968, 52, 12, '#f5f7fb');
+      g.fillStyle = '#1e293b'; F(28, '500'); g.fillText(new Date(p.fp).toLocaleDateString(lang === 'va' ? 'ca-ES' : 'es-ES'), 70, y); g.fillText('#' + p.puesto, 470, y); g.fillText(String(p.disp), 750, y); });
+  }
+  g.fillStyle = '#94a3b8'; F(24, '500'); g.fillText('Mi Bolsa Salut · app no oficial · ' + (lang === 'va' ? 'dades de la consulta pública de la Conselleria' : 'datos de la consulta pública de la Conselleria'), 70, c.height - 40);
+  return c.toDataURL('image/png');
+}
+async function compartirInforme(k) {
+  const [cat, turno, dep] = k.split('|');
+  const b = perfil.bolsas.find(x => x.cat === cat && x.turno === turno);
+  if (!b || !datos[k] || !datos[k].encontrado) return;
+  const img = imagenInforme(b, dep);
+  try {
+    if (NAV && NAV.compartir) await NAV.compartir({ imagen: img, texto: t('infT') });
+    else { const a = document.createElement('a'); a.href = img; a.download = 'mi-bolsa-informe.png'; a.click(); }
+  } catch (e) {}
+}
+
 async function compartir(k) {
   const [cat, turno, dep] = k.split('|');
   const b = perfil.bolsas.find(x => x.cat === cat && x.turno === turno);
@@ -2018,6 +2093,8 @@ function pintar() {
   const av = document.getElementById('aVer');
   if (av) av.onchange = () => { verVisible = av.checked; store.set('ver', verVisible); };
   $app.querySelectorAll('[data-share]').forEach(x => { x.onclick = () => compartir(x.dataset.share); });
+  $app.querySelectorAll('[data-prem]').forEach(x => { x.onclick = () => pedirPremium(''); });
+  $app.querySelectorAll('[data-inf]').forEach(x => { x.onclick = () => esPrem() ? compartirInforme(x.dataset.inf) : pedirPremium(t('premInfP')); });
   $app.querySelectorAll('[data-revisar]').forEach(x => { x.onclick = pantallaPerfil; });
   $app.querySelectorAll('[data-reintentar]').forEach(x => { x.onclick = () => actualizar(); });
   $app.querySelectorAll('[data-per]').forEach(x => { x.onclick = () => { store.set('actPer', x.dataset.per); const y = scrollY; pintar(); scrollTo(0, y); }; });
@@ -2034,6 +2111,19 @@ function pintar() {
 }
 // ── Premium: pago único (3,99 €) que quita los anuncios. Producto «mibolsa_premium» en App Store Connect y Play Console ──
 const premiumNativo = () => !!(NAV && NAV.premiumEstado);
+// Sin compras nativas (vista previa en el ordenador) se ve todo
+const esPrem = () => store.get('premium', false) || !premiumNativo();
+const LIM = { bolsas: 2, deps: 2 };
+const premLista = () => '<ul class="premL">' + t('premLista').map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
+// Ventana para hacerse Premium (motivo: texto de por qué sale)
+function pedirPremium(motivo) {
+  const precio = store.get('premPrecio', '') || '3,99 €';
+  info(t('premT'), `${motivo ? `<p style="font-size:16px;line-height:1.5">${esc(motivo)}</p>` : ''}<div class="note" style="margin:0 0 6px">${t('premTxt')}</div>${premLista()}
+    <button class="main grad" id="bPremV">${t('premBtn', esc(precio))}</button><button class="link" id="bPremRV" style="display:block;margin:12px auto 0">${t('premRest')}</button>`, true);
+  const cerrar = () => { document.getElementById('info').style.display = 'none'; };
+  document.getElementById('bPremV').onclick = () => { cerrar(); premiumAccion(false); };
+  document.getElementById('bPremRV').onclick = () => { cerrar(); premiumAccion(true); };
+}
 // Mi zona: enlaces a los trámites oficiales (se abren fuera de la app; no se lee ni guarda nada)
 const GES_ACT = 'https://www.san.gva.es/es/web/recursos-humans/activacion-o-desactivacion-de-bolsa';
 const GES_VAC = 'https://www.san.gva.es/es/web/recursos-humans/disponible-para-vacantes';
@@ -2059,9 +2149,9 @@ function misDatosCard() {
 }
 function premiumCard() {
   if (!premiumNativo()) return '';
-  if (store.get('premium', false)) return `<div class="card"><h3>${t('premT')}</h3><div class="note" style="margin:0">${t('premSi')}</div></div>`;
+  if (store.get('premium', false)) return `<div class="card"><h3>${t('premT')}</h3><div class="note" style="margin:0">${t('premSi')}</div>${premLista()}</div>`;
   const precio = store.get('premPrecio', '') || '3,99 €';
-  return `<div class="card"><h3>${t('premT')}</h3><div class="note" style="margin:0 0 12px">${t('premTxt')}</div>
+  return `<div class="card"><h3>${t('premT')}</h3><div class="note" style="margin:0 0 6px">${t('premTxt')}</div>${premLista()}
     <button class="main" id="bPrem">${t('premBtn', esc(precio))}</button>
     <button class="link" id="bPremR" style="display:block;margin:6px auto 0">${t('premRest')}</button></div>`;
 }
@@ -2078,7 +2168,7 @@ async function premiumComprobar() {
     if (!r) return;
     if (r.precio) store.set('premPrecio', r.precio);
     if (r.premium) { store.set('premium', true); quitarAnuncios(); }
-    else if (r.fiable && store.get('premium', false)) store.set('premium', false);  // reembolsada
+    else if (r.fiable && store.get('premium', false)) { store.set('premium', false); actualizarWidget(); }  // reembolsada
   } catch (e) {}
 }
 // ── Aviso de actualización (como mucho una vez al día) y petición de valoración ──
@@ -2166,7 +2256,7 @@ async function premiumAccion(restaurar) {
   try {
     const r = restaurar ? await NAV.premiumRestaurar() : await NAV.premiumComprar();
     if (r.precio) store.set('premPrecio', r.precio);
-    if (r.premium) { store.set('premium', true); quitarAnuncios(); alert(t('premOk')); }
+    if (r.premium) { store.set('premium', true); quitarAnuncios(); actualizarWidget(); alert(t('premOk')); }
     else if (r.pendiente) alert(t('premPend'));
     else if (restaurar) alert(t('premNo'));
   } catch (e) { alert(t('premErr', (e && e.message) || e)); }
