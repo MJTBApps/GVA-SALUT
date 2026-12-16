@@ -218,4 +218,4 @@ App (Android e iPhone, **Capacitor 8**, mismo sistema que La Meua Lliga) que ens
 
 ## Aviso a las 8:00 (16/12/2026)
 
-- Aviso de publicación a las 8:00 (antes 10:00) y Android `setAndAllowWhileIdle`. iPhone **1.0.7 (compilación 130, GitHub ios.yml)** en TestFlight. Android: AAB **1016** (`pruebas=no`) en producción y **1015** (`pruebas=si`) en «Alpha», enviados a revisión de Google el 16/12/2026 (copias en `~/Desktop/MiBolsa-AAB/`).
+- Aviso de publicación a las 8:00 (antes 10:00) y Android `setAndAllowWhileIdle`. iPhone **1.0.7 (compilación 130, GitHub ios.yml)** enviada a revisión de Apple el 16/12/2026 (publicación automática). Android: AAB **1016** (`pruebas=no`) en producción y **1015** (`pruebas=si`) en «Alpha», enviados a revisión de Google el 16/12/2026 (copias en `~/Desktop/MiBolsa-AAB/`).
