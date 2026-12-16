@@ -36,7 +36,7 @@ public class AvisoReceiver extends BroadcastReceiver {
             JSONObject o = a.getJSONObject(i);
             long t = o.optLong("fecha");
             if (t <= System.currentTimeMillis()) continue;
-            am.set(AlarmManager.RTC_WAKEUP, t, pi(ctx, n, o.optString("titulo", "Mi Bolsa Salut"), o.optString("texto", "")));
+            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t, pi(ctx, n, o.optString("titulo", "Mi Bolsa Salut"), o.optString("texto", "")));
             n++;
         }
         return n;

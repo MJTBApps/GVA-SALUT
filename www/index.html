@@ -1872,14 +1872,14 @@ function enlazarPlazos() {
 }
 
 // ── Avisos con la app cerrada: se programan en el propio móvil (sin servidor) ──
-// Días de publicación (1 y 15) a las 10:00 durante los próximos meses, y cada plazo el día antes y el mismo día.
+// Días de publicación (1 y 15) a las 8:00 (antes que otras apps) durante los próximos meses, y cada plazo el día antes y el mismo día.
 function programarAvisos() {
   if (!NAV || !NAV.avisos) return;
   const lista = [];
   if (store.get('avisosOn', true) && perfil) {
     const ahora = new Date();
     for (let i = 0; i < 6; i++) for (const dia of [1, 15]) {
-      const f = new Date(ahora.getFullYear(), ahora.getMonth() + i, dia, 10, 0, 0);
+      const f = new Date(ahora.getFullYear(), ahora.getMonth() + i, dia, 8, 0, 0);
       if (f > ahora) lista.push({ id: 'pub' + f.getTime(), fecha: f.getTime(), titulo: t('avPubT'), texto: t('avPubTxt') });
     }
     for (const p of store.get('plazos', [])) {
