@@ -227,3 +227,8 @@ App (Android e iPhone, **Capacitor 8**, mismo sistema que La Meua Lliga) que ens
 - No hecho: aviso de cambio de puesto con la app cerrada (haría falta consultar en segundo plano y Turnstile no se puede enseñar ahí).
 - No publicar en notas de tienda la hora de los avisos (información para la competencia).
 - 16/12/2026: Premium ampliado compilado: iPhone **1.0.8 (compilación 131, GitHub)** en TestFlight (sin enviar a revisión) y Android **1017** (`pruebas=si`) subida a «Alpha» y enviada a revisión de Google (copia en `~/Desktop/MiBolsa-AAB/mi-bolsa-1017-alpha.aab`). Falta probar en móvil el camino gratis (límites, 3 meses, widget) y la compra.
+
+## Categorías nuevas (19/12/2026)
+
+- Añadidas 0251 Psicólogo/a General Sanitario/a (bolsa extraordinaria del 14/12), 1007 y 1455 (ingenierías A1-S05). Comparado con el desplegable de la GVA: 140 categorías, todas en `CATS`. No hay bolsas de educador/a en Sanidad.
+- 19/12/2026: iPhone **1.0.8 (compilación 132, GitHub)** en TestFlight (falta enviarla a revisión en App Store Connect). Android **1018** (`pruebas=no`) en producción y **1019** (`pruebas=si`) en «Alpha», enviadas a revisión de Google (copias en `~/Desktop/MiBolsa-AAB/`).
