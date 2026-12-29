@@ -53,6 +53,8 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 @CapacitorPlugin(name = "Navegador")
 public class NavegadorPlugin extends Plugin {
 
+    private static final float DETRAS = -1f;
+
     private FrameLayout capa;      // barra + navegador
     private WebView web;
     private TextView titulo;
@@ -115,15 +117,16 @@ public class NavegadorPlugin extends Plugin {
         columna.addView(web, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         capa.addView(columna, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
-        // Detrás de la app: se carga y funciona como cualquier página, pero no se ve
-        raiz.addView(capa, 0, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        // Detrás de la app: se carga y funciona como cualquier página, pero no se ve.
+        // Se añade al FINAL y se manda atrás con Z negativa: AdMob cuelga el banner del primer hijo
+        // de la pantalla (tiene que ser el CoordinatorLayout de Capacitor) y, si es esta capa, la app se cierra.
+        capa.setTranslationZ(DETRAS);
+        raiz.addView(capa, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
     }
 
     private void ocultarVista() {
         if (capa == null || !visible) return;
-        ViewGroup raiz = (ViewGroup) capa.getParent();
-        raiz.removeView(capa);
-        raiz.addView(capa, 0);
+        capa.setTranslationZ(DETRAS);
         visible = false;
     }
 
@@ -161,6 +164,7 @@ public class NavegadorPlugin extends Plugin {
         getActivity().runOnUiThread(() -> {
             crear();
             titulo.setText(t);
+            capa.setTranslationZ(0f);
             capa.bringToFront();
             visible = true;
             call.resolve();

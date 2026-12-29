@@ -232,3 +232,10 @@ App (Android e iPhone, **Capacitor 8**, mismo sistema que La Meua Lliga) que ens
 
 - Añadidas 0251 Psicólogo/a General Sanitario/a (bolsa extraordinaria del 14/12), 1007 y 1455 (ingenierías A1-S05). Comparado con el desplegable de la GVA: 140 categorías, todas en `CATS`. No hay bolsas de educador/a en Sanidad.
 - 19/12/2026: iPhone **1.0.8 (compilación 132, GitHub)** enviada a revisión de Apple el 19/12/2026 (publicación automática). Android **1018** (`pruebas=no`) en producción y **1019** (`pruebas=si`) en «Alpha», enviadas a revisión de Google (copias en `~/Desktop/MiBolsa-AAB/`).
+
+## Cierre al abrir en Android 15 o más (29/12/2026)
+
+- Síntoma: instalación nueva, la app se cierra justo tras la animación de entrada (reseña negativa y avisos). Afecta a las versiones 1013 a 1019 (desde la precarga del 07/12/2026). Quien ya tenía perfil guardado no lo sufre al abrir. En Android 14 o menos no se cierra, pero el banner quedaba oculto detrás de la app.
+- Causa: `precargar()` creaba el navegador oculto como primera vista de la pantalla y AdMob cuelga el banner del primer hijo, que tiene que ser el `CoordinatorLayout` de Capacitor → `ClassCastException` al medir.
+- Arreglo: `NavegadorPlugin` añade la capa al final y la manda atrás con `setTranslationZ(-1)` (**no volver a usar `addView(capa, 0)`**); `BannerExecutor` (copia en `node_modules`) busca el `CoordinatorLayout`. Si se actualiza el complemento de AdMob, el primer arreglo basta.
+- Probar siempre en Android como **instalación nueva** (sin perfil) y en Android 15 o más. En el iMac se puede: copia del proyecto con `VERSION_21` → `VERSION_17`, `./gradlew assembleDebug`, `ANDROID_HOME=~/Library/Android/sdk`, emulador `opoalert16 -read-only`.
